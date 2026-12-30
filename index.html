@@ -206,10 +206,10 @@ footer{padding:20px max(5vw,16px);font-size:15px;color:var(--mute);background:va
 <section class="band" id="skills"><div class="wrap">
   <h2>Skills</h2>
   <div class="sk">
-    <div><h3>CFD</h3><p>ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a> <a href="#graded-lattice">Graded lattice heat exchanger</a></p></div>
+    <div><h3>CFD</h3><p>ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a></p></div>
     <div><h3>Physics</h3><p>Aerodynamics, heat transfer, thermal-hydraulics, phase change, porous media, heat exchangers.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a> <a href="#airfoil-surrogate">A surrogate model for airfoil CFD</a></p></div>
     <div><h3>Scientific ML</h3><p>PyTorch, TensorFlow, POD, autoencoders, DeepONet, PINNs, surrogate models, deep reinforcement learning.</p><p class="see"><span>See it in</span> <a href="#airfoil-surrogate">A surrogate model for airfoil CFD</a> <a href="#neural-operators">Neural operators and physics-informed networks</a> <a href="#reinforcement-learning">Reinforcement learning against classical control</a></p></div>
-    <div><h3>Programming</h3><p>Python, C, C++, Fortran, Numba, Git, Linux, parallel and HPC computing.</p><p class="see"><span>See it in</span> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a> <a href="#graded-lattice">Graded lattice heat exchanger</a></p></div>
+    <div><h3>Programming</h3><p>Python, C, C++, Fortran, Numba, Git, Linux, parallel and HPC computing.</p><p class="see"><span>See it in</span> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a> <a href="#airfoil-surrogate">A surrogate model for airfoil CFD</a></p></div>
     <div><h3>Experiments</h3><p>Thermocouples, infrared thermography, energy balances, validation of simulations against measurements.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a></p></div>
     <div><h3>Teaching</h3><p>CFD, fluid mechanics and heat transfer for engineering students since 2022, and teaching code commented step by step.</p><p class="see"><span>See it in</span> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a></p></div>
   </div>
@@ -272,7 +272,7 @@ function show(){
 }
 $('filters').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;on=b.dataset.t;show();[...$('filters').children].find(x=>x.dataset.t==on)?.focus()});
 show();
-// Project pages: el-abde.github.io/#graded-lattice opens the project whose id is "graded-lattice"
+// Project pages: el-abde.github.io/#thermal-storage opens the project whose id is "thermal-storage"
 const block={h:b=>`<h2>${e(b[1])}</h2>`,p:b=>`<p>${e(b[1])}</p>`,list:b=>`<ul>${b[1].map(x=>`<li>${e(x)}</li>`).join('')}</ul>`,
  fig:b=>`<figure><div class="sc" tabindex="0" role="group" aria-label="Figure, scrolls sideways on a small screen"><img src="${url(b[1])}" alt="${e(b[2])}"></div><figcaption>${e(b[3])}</figcaption></figure>`,
  demo:b=>`<figure><div class="demo" data-demo="${raw(b[1])}"></div><figcaption>${e(b[2])}</figcaption></figure>`,

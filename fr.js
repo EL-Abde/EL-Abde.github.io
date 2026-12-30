@@ -1,4 +1,4 @@
-/* French version of the site: "English text": "French text".
+/* French version of the site, as "English": "French" pairs.
    A text without translation stays in English. */
 window.FR = {
   // Top of the page
@@ -11,11 +11,11 @@ window.FR = {
     "Vitesse de l’air autour d’un NACA 4412 à un Reynolds de 4 millions, prédite par mon propre modèle de substitution. Déplacez le curseur pour incliner le profil.",
   // Words shared by the projects
   "All": "Tous", "Aerodynamics": "Aérodynamique", "Scientific ML": "ML scientifique", "Heat transfer": "Thermique", "CFD code": "Code CFD",
-  "Published": "Publié", "Completed": "Terminé", "In progress": "En cours", "Planned": "Prévu",
+  "Published": "Publié", "Completed": "Terminé", "In progress": "En cours", 
   "Project page": "Page du projet", "Read the project page": "Lire la page du projet", "Open the live simulator": "Ouvrir le simulateur",
   "Code on GitHub": "Code sur GitHub", "DeepONet code on GitHub": "Code du DeepONet sur GitHub",
   "← All projects": "← Tous les projets", "Previous project": "Projet précédent", "Next project": "Projet suivant",
-  "Finite volume method": "Méthode des volumes finis", "LBM in C": "LBM en C",
+  "Finite volume method": "Méthode des volumes finis", 
   // Airfoil surrogate
   "A surrogate model for airfoil CFD": "Un modèle de substitution pour la CFD de profils d’aile",
   "A machine-learning model trained on AirfRANS RANS simulations of NACA 4-digit airfoils.": "Un modèle de machine learning entraîné sur les simulations RANS AirfRANS de profils NACA à 4 chiffres.",
@@ -27,32 +27,9 @@ window.FR = {
   "Surrogate model": "Modèle de substitution",
   "Pressure around a held-out section at 13.2° (17.5% thick, Re 3.8 million). This is the median-error test case. Lift coefficient: 1.33 in CFD, 1.34 predicted.":
     "Pression autour d’un profil de test à 13,2° (épaisseur 17,5 %, Re 3,8 millions). C’est le cas de test d’erreur médiane. Coefficient de portance : 1,33 en CFD, 1,34 prédit.",
-  // Graded lattice
-  "Graded lattice heat exchanger": "Échangeur lattice à épaisseur graduée",
-  "A small end-to-end pipeline that finds where a lattice should be thick and where it should be thin. Result, verified in OpenFOAM: +7% heat removed at the same pressure drop, or −27% pressure drop for the same heat, compared with uniform lattices.":
-    "Une chaîne de calcul complète qui trouve où un lattice doit être épais et où il doit être fin. Résultat vérifié dans OpenFOAM : +7 % de chaleur évacuée à perte de charge égale, ou −27 % de perte de charge à chaleur égale, par rapport aux lattices uniformes.",
-  "Lattice Boltzmann solver written in C.": "Solveur Lattice Boltzmann écrit en C.",
-  "CMA-ES to optimise the local strut thickness of a 2D lattice.": "CMA-ES pour optimiser l’épaisseur locale des barreaux d’un lattice 2D.",
-  "SHAP to explain which struts actually pay for their pressure drop.": "SHAP pour expliquer quels barreaux compensent vraiment leur perte de charge.",
-  "OpenFOAM on a 3× finer mesh to verify the result.": "OpenFOAM sur un maillage 3× plus fin pour vérifier le résultat.",
-  "A pipeline that decides, strut by strut, how thick a cooling lattice should be: a Lattice Boltzmann solver in C, CMA-ES to optimise, SHAP to explain, and OpenFOAM to check.":
-    "Une chaîne de calcul qui choisit, barreau par barreau, l’épaisseur d’un lattice de refroidissement : un solveur Lattice Boltzmann en C, CMA-ES pour optimiser, SHAP pour expliquer et OpenFOAM pour vérifier.",
-  "The problem": "Le problème", "The set-up": "La configuration", "Results": "Résultats", "The physics behind it": "L’explication physique", "Limits": "Limites", "The method": "La méthode", "The data": "Les données",
-  "In a lattice heat exchanger, thick struts give more heat transfer but block the flow, and thin struts do the opposite. Can a lattice whose thickness changes from place to place beat every uniform one?":
-    "Dans un échangeur lattice, des barreaux épais transfèrent plus de chaleur mais freinent l’écoulement, et des barreaux fins font l’inverse. Un lattice dont l’épaisseur varie d’un endroit à l’autre peut-il battre tous les lattices uniformes ?",
-  "A 2D slice of a cooling channel with 34 staggered struts, laminar flow at Reynolds 100 and a water-like coolant (Prandtl 7). The fast solver takes about 4 seconds per design, so hundreds of designs can be tried.":
-    "Une coupe 2D d’un canal de refroidissement avec 34 barreaux en quinconce, un écoulement laminaire à Reynolds 100 et un fluide proche de l’eau (Prandtl 7). Le solveur rapide prend environ 4 secondes par géométrie, ce qui permet d’en essayer des centaines.",
-  "heat removed at the same pressure drop": "de chaleur évacuée à perte de charge égale", "pressure drop for the same heat": "de perte de charge à chaleur égale", "finer mesh for the OpenFOAM check": "maillage plus fin pour la vérification OpenFOAM",
-  "Fluid temperature and streamlines, flow from left to right, from cold (dark) to hot (orange). Top: uniform lattice. Bottom: optimised lattice.":
-    "Température du fluide et lignes de courant, écoulement de gauche à droite, du froid (foncé) au chaud (orange). En haut : lattice uniforme. En bas : lattice optimisé.",
-  "Design (OpenFOAM)": "Géométrie (OpenFOAM)", "Pressure drop": "Perte de charge", "Heat removed": "Chaleur évacuée", "Heat at equal pressure drop": "Chaleur à perte de charge égale",
-  "Uniform lattice": "Lattice uniforme", "reference": "référence", "Optimised, design B": "Optimisé, géométrie B", "Optimised, design A": "Optimisé, géométrie A", "Guided by SHAP alone": "Guidé par SHAP seul",
-  "Dimensionless values. Gains are measured against the curve of uniform lattices.": "Valeurs adimensionnelles. Les gains sont mesurés par rapport à la courbe des lattices uniformes.",
-  "Check in OpenFOAM. Both graded designs lie above the line of uniform lattices: more heat for the same pressure drop.": "Vérification dans OpenFOAM. Les deux géométries graduées sont au-dessus de la courbe des lattices uniformes : plus de chaleur pour la même perte de charge.",
-  "Thicken the core struts, which sit in fast, still-cold coolant. Thin the near-wall struts, which sit in slow, already-hot coolant. The optimiser and SHAP found this rule independently.":
-    "Il faut épaissir les barreaux du cœur, placés dans un fluide rapide et encore froid, et affiner ceux proches des parois, placés dans un fluide lent et déjà chaud. L’optimiseur et SHAP ont trouvé cette règle indépendamment.",
-  "What SHAP says about each strut. Red: worth thickening. Blue: better thinned.": "Ce que SHAP dit de chaque barreau. Rouge : à épaissir. Bleu : à affiner.",
-  "2D, laminar (Re = 100), isothermal struts.": "2D, laminaire (Re = 100), barreaux isothermes.",
+  // Titles of the project pages
+  "The problem": "Le problème", "Results": "Résultats", "Limits": "Limites", "The method": "La méthode", "The data": "Les données",
+  "reference": "référence", 
   // Other projects
   "2D heat diffusion solver in C++": "Solveur de diffusion thermique 2D en C++",
   "A finite volume solver for a cold metal plate with a hot disk at its centre, using an explicit, energy-conserving scheme. The code is commented for students, from the physical equation to the algorithm.":
@@ -70,9 +47,9 @@ window.FR = {
   "Nov 2024 – now": "Nov. 2024 – aujourd’hui", "2022 – now": "2022 – aujourd’hui", "Jul 2021 – Mar 2025": "Juil. 2021 – mars 2025", "May – Oct 2020": "Mai – oct. 2020", "Nov 2019 – Feb 2020": "Nov. 2019 – févr. 2020",
   "R&D engineer, CFD and machine learning": "Ingénieur R&D, CFD et machine learning",
   "Lecturer in CFD, fluid mechanics and heat transfer": "Chargé d’enseignement en CFD, mécanique des fluides et thermique", "ENSEM, ICAM Grand Est and IPSA.": "ENSEM, ICAM Grand Est et IPSA.",
-  "Doctoral researcher, thermal storage": "Doctorant, stockage thermique", "LEMTA, Université de Lorraine, Nancy. Simulation and experiments on latent heat storage.": "LEMTA, Université de Lorraine, Nancy. Simulation et expériences sur le stockage par chaleur latente.",
+  "Doctoral researcher, thermal storage": "Doctorant, stockage thermique", 
   "Thermal-hydraulics intern": "Stagiaire en thermohydraulique", "Framatome, Lyon. Validation of a calculation code against experimental results, and Python verification tools.": "Framatome, Lyon. Validation d’un code de calcul par comparaison à des résultats expérimentaux, et outils de vérification en Python.",
-  "CFD aerodynamics intern": "Stagiaire en aérodynamique CFD", "IMFT with Airbus, Toulouse. Unsteady simulation of an adaptive A320 wing.": "IMFT avec Airbus, Toulouse. Simulation instationnaire d’une aile d’A320 adaptative.",
+  "CFD aerodynamics intern": "Stagiaire en aérodynamique CFD", 
   "PhD, fluid mechanics and energy": "Doctorat, mécanique des fluides et énergétique", "Engineering degree, fluid mechanics": "Diplôme d’ingénieur, mécanique des fluides", "Master’s degree, fluid dynamics, energy and transfer": "Master, dynamique des fluides, énergétique et transferts",
   // Thesis and publications
   "Thesis and publications": "Thèse et publications", "Google Scholar profile": "Profil Google Scholar", "Thesis page": "Page de la thèse", "Read the paper": "Lire l’article", "Congress page": "Page du congrès",
@@ -82,7 +59,7 @@ window.FR = {
   "With A. Kheiri, N. Blet and B. Remy. 31st French Heat Transfer Congress, in French.": "Avec A. Kheiri, N. Blet et B. Remy. 31e Congrès français de thermique.",
   // Skills and contact
   "ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot.": "ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Maillage avec SimLab et SALOME, post-traitement avec ParaView et Tecplot.",
-  "Physics": "Physique", "Aerodynamics, heat transfer, thermal-hydraulics, phase change, porous media, heat exchangers, comparison with experiments.": "Aérodynamique, transferts de chaleur, thermohydraulique, changement de phase, milieux poreux, échangeurs de chaleur, comparaison aux expériences.",
+  "Physics": "Physique", 
   "PyTorch, TensorFlow, POD, autoencoders, DeepONet, PINNs, surrogate models, deep reinforcement learning.": "PyTorch, TensorFlow, POD, autoencodeurs, DeepONet, PINNs, modèles de substitution, apprentissage par renforcement profond.",
   "Programming": "Programmation", "Python, C, C++, Fortran, Numba, Git, Linux, parallel and HPC computing.": "Python, C, C++, Fortran, Numba, Git, Linux, calcul parallèle et HPC.",
   "French (fluent), English (professional, TOEIC 930), German (A1).": "Français (courant), anglais (professionnel, TOEIC 930), allemand (A1).",
@@ -91,7 +68,7 @@ window.FR = {
   // Projects: introduction, thesis, control
   "Four of them run live in your browser: the airfoil simulator, melting wax, heat diffusion and control.": "Quatre d’entre eux tournent en direct dans votre navigateur : le simulateur de profils, la fusion de la cire, la diffusion thermique et le contrôle.",
   "Project page, with live demo": "Page du projet, avec démo en direct", "Experiments": "Essais", "Teaching": "Enseignement", "See it in": "À voir dans",
-  "Results on GitHub": "Résultats sur GitHub", "Paper on fins, 2024": "Article sur les ailettes, 2024", "Paper on the enclosure, 2023": "Article sur l’enceinte, 2023",
+  "Paper on fins, 2024": "Article sur les ailettes, 2024", "Paper on the enclosure, 2023": "Article sur l’enceinte, 2023",
   "Storing heat in wax that melts": "Stocker la chaleur dans une cire qui fond",
   "My PhD. Wax stores a lot of heat by melting, but heat travels through it slowly. I simulated and measured how metal foams and fins speed up the melting.": "Ma thèse. La cire stocke beaucoup de chaleur en fondant, mais la chaleur y circule lentement. J’ai simulé et mesuré comment des mousses métalliques et des ailettes accélèrent la fusion.",
   "Transient 3D simulations in ANSYS Fluent, with melting and heat transfer coupled.": "Simulations 3D transitoires sous ANSYS Fluent, avec fusion et transferts thermiques couplés.",

@@ -77,40 +77,6 @@ window.PROJECTS = [
     ]
   },
   {
-    title: "Graded lattice heat exchanger",
-    id: "graded-lattice",
-    date: "2026",
-    status: "In progress",
-    topics: ["Heat transfer", "Scientific ML", "CFD code"],
-    text: "A small end-to-end pipeline that finds where a lattice should be thick and where it should be thin. Result, verified in OpenFOAM: +7% heat removed at the same pressure drop, or −27% pressure drop for the same heat, compared with uniform lattices.",
-    lead: "A pipeline that decides, strut by strut, how thick a cooling lattice should be: a Lattice Boltzmann solver in C, CMA-ES to optimise, SHAP to explain, and OpenFOAM to check.",
-    points: [
-      "Lattice Boltzmann solver written in C.",
-      "CMA-ES to optimise the local strut thickness of a 2D lattice.",
-      "SHAP to explain which struts actually pay for their pressure drop.",
-      "OpenFOAM on a 3× finer mesh to verify the result."
-    ],
-    tools: ["LBM in C", "CMA-ES", "SHAP", "OpenFOAM"],
-    links: [["Results on GitHub", "https://github.com/EL-Abde/graded-lattice-heat-exchanger"]],
-    art: "lattice",
-    page: [
-      ["h", "The problem"],
-      ["p", "In a lattice heat exchanger, thick struts give more heat transfer but block the flow, and thin struts do the opposite. Can a lattice whose thickness changes from place to place beat every uniform one?"],
-      ["h", "The set-up"],
-      ["p", "A 2D slice of a cooling channel with 34 staggered struts, laminar flow at Reynolds 100 and a water-like coolant (Prandtl 7). The fast solver takes about 4 seconds per design, so hundreds of designs can be tried."],
-      ["h", "Results"],
-      ["nums", [["+7%", "heat removed at the same pressure drop"], ["−27%", "pressure drop for the same heat"], ["3×", "finer mesh for the OpenFOAM check"]]],
-      ["fig", "lattice-fields.png", "Temperature and streamlines in the uniform lattice, above, and the optimised lattice, below, with thicker core struts and thin struts near the walls", "Fluid temperature and streamlines, flow from left to right, from cold (dark) to hot (orange). Top: uniform lattice. Bottom: optimised lattice."],
-      ["table", ["Design (OpenFOAM)", "Pressure drop", "Heat removed", "Heat at equal pressure drop"], [["Uniform lattice", "21.0", "0.495", "reference"], ["Optimised, design B", "21.3", "0.530", "+6.9%"], ["Optimised, design A", "24.1", "0.543", "+6.9%"], ["Guided by SHAP alone", "23.7", "0.538", "+6.4%"]], "Dimensionless values. Gains are measured against the curve of uniform lattices."],
-      ["fig", "lattice-openfoam.png", "Heat removed against pressure drop in OpenFOAM; both graded designs lie above the line of uniform lattices", "Check in OpenFOAM. Both graded designs lie above the line of uniform lattices: more heat for the same pressure drop."],
-      ["h", "The physics behind it"],
-      ["p", "Thicken the core struts, which sit in fast, still-cold coolant. Thin the near-wall struts, which sit in slow, already-hot coolant. The optimiser and SHAP found this rule independently."],
-      ["fig", "lattice-shap.png", "The 34 struts coloured by their value: core rows mostly red, wall rows blue", "What SHAP says about each strut. Red: worth thickening. Blue: better thinned."],
-      ["h", "Limits"],
-      ["p", "2D, laminar (Re = 100), isothermal struts."]
-    ]
-  },
-  {
     title: "2D heat diffusion solver in C++",
     live: true,
     id: "heat-diffusion-solver",
