@@ -1,6 +1,34 @@
 /* French version of the site, as "English": "French" pairs.
    A text without translation stays in English. */
 window.FR = {
+  "Education": "Formation",
+  // Exchange in Cincinnati
+  "Research abroad": "Recherche à l’étranger", "Charging and discharging a heat store": "Charger et décharger un stockage de chaleur", "Four months of experiments and simulation": "Quatre mois d’expériences et de simulation",
+  "PhD exchange at the University of Cincinnati, United States: heat transfer in a wax inside a metal foam, as it melts and solidifies.": "Séjour doctoral à l’University of Cincinnati, aux États-Unis : transferts de chaleur dans une cire placée dans une mousse métallique, quand elle fond et se solidifie.",
+  "Apr – Jul 2024": "Avr. – juil. 2024", "PhD exchange, thermal energy storage": "Séjour doctoral, stockage d’énergie thermique",
+  "University of Cincinnati, Ohio, United States. Experiments and simulation of phase change materials in metal foams, during dynamic charging and discharging.": "University of Cincinnati, Ohio, États-Unis. Expériences et simulation de matériaux à changement de phase dans des mousses métalliques, en charge et décharge dynamiques.",
+  // Projects by year
+  "Machine learning for fluids": "Machine learning pour les fluides", "PhD completed": "Thèse terminée", "Engineering degree": "Diplôme d’ingénieur", "First CFD study": "Première étude CFD",
+  "Dec 2026": "Déc. 2026", "Nov 2026": "Nov. 2026", "Oct 2026": "Oct. 2026", "Jun 2026": "Juin 2026",
+  "Project and live demo": "Projet et démo en direct", "See the project": "Voir le projet",
+  "A model that predicts the airflow around a wing section in milliseconds instead of a full CFD run.": "Un modèle qui prédit l’écoulement autour d’un profil d’aile en quelques millisecondes, au lieu d’un calcul CFD complet.",
+  "R² of 0.9996 on lift, on 111 CFD cases it never saw": "R² de 0,9996 sur la portance, sur 111 cas CFD jamais vus",
+  "A neural network learns by trial and error to control a moving mass, against two classical controllers.": "Un réseau de neurones apprend par essais et erreurs à contrôler une masse en mouvement, face à deux contrôleurs classiques.",
+  "Within 9% of the best classical controller": "À 9 % du meilleur contrôleur classique",
+  "A network that gives the temperature field of a material made of two components, without solving the equations again.": "Un réseau qui donne le champ de température d’un matériau à deux composants, sans résoudre à nouveau les équations.",
+  "11% error on 300 new cases": "11 % d’erreur sur 300 nouveaux cas",
+  "My own finite volume code for heat spreading in a metal plate, commented for students.": "Mon propre code volumes finis pour la diffusion de la chaleur dans une plaque, commenté pour des étudiants.",
+  "Within 1 K of the exact solution": "À 1 K de la solution exacte",
+  "Lighter models for fluid flows, a digital twin of a casting ladle, and forecasts of turbulent signals.": "Des modèles plus légers pour les écoulements, le jumeau numérique d’une poche de coulée et la prévision de signaux turbulents.",
+  "My PhD: how metal foams and fins help heat enter a wax that melts, by simulation and by experiment.": "Ma thèse : comment des mousses métalliques et des ailettes aident la chaleur à entrer dans une cire qui fond, par la simulation et l’expérience.",
+  "Model validated against measurements, three conference papers": "Modèle validé par des mesures, trois articles de conférence",
+  "Validation of a thermal-hydraulics code": "Validation d’un code de thermohydraulique",
+  "Internship at Framatome, Lyon: comparison of a calculation code with experiments, and checking tools in Python.": "Stage chez Framatome, à Lyon : comparaison d’un code de calcul à des essais, et outils de vérification en Python.",
+  "Adaptive wing of an A320": "Aile adaptative d’un A320",
+  "Internship at IMFT with Airbus, Toulouse: unsteady simulation of a wing that changes shape, in transonic flow.": "Stage à l’IMFT avec Airbus, à Toulouse : simulation instationnaire d’une aile qui change de forme, en écoulement transsonique.",
+  "Pressure around a test airfoil at 13.2°, computed by CFD (RANS). Lift coefficient: 1.33.": "Pression autour d’un profil de test à 13,2°, calculée par CFD (RANS). Coefficient de portance : 1,33.",
+  "The same case predicted by the surrogate model. Lift coefficient: 1.34.": "Le même cas prédit par le modèle de substitution. Coefficient de portance : 1,34.",
+  "Certificate, AI/ML for Fluids": "Certificat AI/ML for Fluids", "FlowThermoLab, November 2026. 3.5 months, more than 60 hours of live training.": "FlowThermoLab, novembre 2026. 3,5 mois, plus de 60 heures de cours en direct.", "See the certificate": "Voir le certificat",
   // Top of the page
   "Projects": "Projets", "Experience": "Expérience", "Skills": "Compétences", "Contact": "Contact", "Publications": "Publications",
   "CFD engineer with a PhD in fluid mechanics. I simulate airflow and heat transfer, and I train machine-learning models on the results so that engineers can explore more designs.":
@@ -12,7 +40,7 @@ window.FR = {
   // Words shared by the projects
   "All": "Tous", "Aerodynamics": "Aérodynamique", "Scientific ML": "ML scientifique", "Heat transfer": "Thermique", "CFD code": "Code CFD",
   "Published": "Publié", "Completed": "Terminé", "In progress": "En cours", 
-  "Project page": "Page du projet", "Read the project page": "Lire la page du projet", "Open the live simulator": "Ouvrir le simulateur",
+  "Project page": "Page du projet", "Open the live simulator": "Ouvrir le simulateur",
   "Code on GitHub": "Code sur GitHub", "DeepONet code on GitHub": "Code du DeepONet sur GitHub",
   "← All projects": "← Tous les projets", "Previous project": "Projet précédent", "Next project": "Projet suivant",
   "Finite volume method": "Méthode des volumes finis", 
@@ -23,10 +51,6 @@ window.FR = {
   "Lift and drag with their uncertainty: R² is 0.9996 for lift and 0.98 for drag on cases the model never saw.": "La portance et la traînée avec leur incertitude : R² de 0,9996 pour la portance et de 0,98 pour la traînée sur des cas jamais vus par le modèle.",
   "Inverse design with a conditional VAE: ask for a lift, get airfoil shapes.": "La conception inverse avec un VAE conditionnel : on demande une portance, on obtient des formes de profils.",
   "Lift-to-drag optimisation with a thickness constraint, kept within the limits of the training data.": "L’optimisation de la finesse avec une contrainte d’épaisseur, sans sortir du domaine des données d’entraînement.",
-  "R² on lift": "R² sur la portance", "R² on drag": "R² sur la traînée", "CFD cases the model never saw": "cas CFD jamais vus par le modèle",
-  "Surrogate model": "Modèle de substitution",
-  "Pressure around a held-out section at 13.2° (17.5% thick, Re 3.8 million). This is the median-error test case. Lift coefficient: 1.33 in CFD, 1.34 predicted.":
-    "Pression autour d’un profil de test à 13,2° (épaisseur 17,5 %, Re 3,8 millions). C’est le cas de test d’erreur médiane. Coefficient de portance : 1,33 en CFD, 1,34 prédit.",
   // Titles of the project pages
   "The problem": "Le problème", "Results": "Résultats", "Limits": "Limites", "The method": "La méthode", "The data": "Les données",
   "reference": "référence", 
@@ -40,7 +64,6 @@ window.FR = {
   "Reduced-order models and turbulence forecasting": "Modèles réduits et prévision de turbulence",
   "Intrusive and non-intrusive POD models, a digital twin of a casting ladle, and turbulent signals forecast with RNN, GRU, LSTM and Transformer networks. Work from the AI/ML for Fluids cohort.":
     "Modèles POD intrusifs et non intrusifs, jumeau numérique d’une poche de coulée, et signaux turbulents prédits par des réseaux RNN, GRU, LSTM et Transformer. Travail réalisé dans la cohorte AI/ML for Fluids.",
-  "OpenFOAM programming in C++": "Programmation OpenFOAM en C++",
   "Learning C++ and how OpenFOAM is built from the inside, to move from running solvers to writing them.":
     "Apprentissage du C++ et du fonctionnement interne d’OpenFOAM, pour passer de l’utilisation des solveurs à leur écriture.",
   // Experience and education
@@ -58,7 +81,7 @@ window.FR = {
   "With N. Blet, A. Kheiri and B. Remy. 17th International Heat Transfer Conference.": "Avec N. Blet, A. Kheiri et B. Remy. 17th International Heat Transfer Conference.",
   "With A. Kheiri, N. Blet and B. Remy. 31st French Heat Transfer Congress, in French.": "Avec A. Kheiri, N. Blet et B. Remy. 31e Congrès français de thermique.",
   // Skills and contact
-  "ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot.": "ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Maillage avec SimLab et SALOME, post-traitement avec ParaView et Tecplot.",
+  "ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot. Now learning to write OpenFOAM solvers in C++.": "ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Maillage avec SimLab et SALOME, post-traitement avec ParaView et Tecplot. J’apprends actuellement à écrire des solveurs OpenFOAM en C++.",
   "Physics": "Physique", 
   "PyTorch, TensorFlow, POD, autoencoders, DeepONet, PINNs, surrogate models, deep reinforcement learning.": "PyTorch, TensorFlow, POD, autoencodeurs, DeepONet, PINNs, modèles de substitution, apprentissage par renforcement profond.",
   "Programming": "Programmation", "Python, C, C++, Fortran, Numba, Git, Linux, parallel and HPC computing.": "Python, C, C++, Fortran, Numba, Git, Linux, calcul parallèle et HPC.",
@@ -66,8 +89,7 @@ window.FR = {
   "Copy email": "Copier l’adresse", "Copied": "Copié", "Select the address to copy it": "Sélectionnez l’adresse pour la copier",
   "Abderrahmane El Hanafi. Airfoil CFD data: AirfRANS, Bonnet et al., NeurIPS 2022.": "Abderrahmane El Hanafi. Données CFD des profils : AirfRANS, Bonnet et al., NeurIPS 2022.",
   // Projects: introduction, thesis, control
-  "Four of them run live in your browser: the airfoil simulator, melting wax, heat diffusion and control.": "Quatre d’entre eux tournent en direct dans votre navigateur : le simulateur de profils, la fusion de la cire, la diffusion thermique et le contrôle.",
-  "Project page, with live demo": "Page du projet, avec démo en direct", "Experiments": "Essais", "Teaching": "Enseignement", "See it in": "À voir dans",
+  "Experiments": "Essais", "Teaching": "Enseignement",
   "Paper on fins, 2024": "Article sur les ailettes, 2024", "Paper on the enclosure, 2023": "Article sur l’enceinte, 2023",
   "Storing heat in wax that melts": "Stocker la chaleur dans une cire qui fond",
   "My PhD. Wax stores a lot of heat by melting, but heat travels through it slowly. I simulated and measured how metal foams and fins speed up the melting.": "Ma thèse. La cire stocke beaucoup de chaleur en fondant, mais la chaleur y circule lentement. J’ai simulé et mesuré comment des mousses métalliques et des ailettes accélèrent la fusion.",
@@ -149,7 +171,7 @@ window.FR = {
   "The grid is coarse, so point heat sources are only one cell wide.": "La grille est grossière : les sources ponctuelles ne font qu’une cellule de large.",
   "An error of 11% is enough to explore layouts, not to size a part.": "Une erreur de 11 % suffit pour explorer des dispositions, pas pour dimensionner une pièce.",
   // Experience and skills
-  "LEMTA, Université de Lorraine, Nancy. Transient 3D simulation and experiments on latent heat storage, with a research stay at the University of Cincinnati in 2024.": "LEMTA, Université de Lorraine, Nancy. Simulation 3D transitoire et expériences sur le stockage par chaleur latente, avec un séjour de recherche à l’University of Cincinnati en 2024.",
+  "LEMTA, Université de Lorraine, Nancy. Transient 3D simulation and experiments on latent heat storage.": "LEMTA, Université de Lorraine, Nancy. Simulation 3D transitoire et expériences sur le stockage par chaleur latente.",
   "IMFT with Airbus, Toulouse. Unsteady DDES simulation of an adaptive A320 wing in transonic flow, with the NSMB solver.": "IMFT avec Airbus, Toulouse. Simulation instationnaire DDES d’une aile d’A320 adaptative en écoulement transsonique, avec le solveur NSMB.",
   "Aerodynamics, heat transfer, thermal-hydraulics, phase change, porous media, heat exchangers.": "Aérodynamique, transferts de chaleur, thermohydraulique, changement de phase, milieux poreux, échangeurs de chaleur.",
   "Thermocouples, infrared thermography, energy balances, validation of simulations against measurements.": "Thermocouples, thermographie infrarouge, bilans énergétiques, validation des simulations par la mesure.",

@@ -15,6 +15,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://el-abde.github.io/">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -84,33 +85,29 @@ input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#ff6
   </div>
 </header>
 
-<!-- 2. Projects: the filters, the main project and the list. The content comes from projects.js -->
+<!-- 2. Projects by year. The content comes from projects.js -->
 <style>
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
-.filters button{min-height:44px;padding:8px 16px;border:1.5px solid var(--line);background:none;font-weight:600}
-.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .meta{font-size:15px;color:var(--mute);font-weight:500}
 .st{color:var(--ink);font-weight:650}.st.on{color:var(--acc)}
-.feat{background:var(--tint)}
-.feat .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(24px,4vw,64px);align-items:start}
-.feat h3{font-size:clamp(28px,3.6vw,42px);margin-top:8px}
-.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.feat{background:var(--tint)}figure{margin:0}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .res b{display:block;font-size:clamp(24px,2.8vw,37px);line-height:1.05;font-weight:780;font-stretch:112%;font-variant-numeric:tabular-nums}
 .res div:first-child b{color:var(--acc)}.res span{font-size:15px;line-height:1.35;display:block;margin-top:4px}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
-figure{margin:0}.cmp img{width:100%;height:auto;display:block}
-.cmp figcaption{font-weight:650;padding-top:8px}
-.note{font-size:15px;color:var(--mute);margin-top:6px;max-width:80ch}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .pts{margin:10px 0 0;padding-left:1.15em;max-width:66ch}.pts li+li{margin-top:5px}
-.tools{font-size:15px;color:var(--mute);margin-top:12px}
-.row{display:grid;grid-template-columns:130px minmax(0,1fr) 230px;gap:10px clamp(20px,3vw,44px);padding:28px 0;border-top:1.5px solid var(--line);align-items:start}
-.row p.t{margin-top:8px;max-width:66ch}
-.row .pic{width:100%;aspect-ratio:8/5;display:block;object-fit:cover}
-.row .lk{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600}.row .lk a{padding:8px 0}
-.when{font-weight:600;font-variant-numeric:tabular-nums}
-@media(max-width:820px){.feat .top{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) 170px}.row .when{grid-column:1/-1}}
-@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}.row .pic{max-width:none;order:-1}.cmp{grid-template-columns:minmax(0,1fr);gap:18px}.res b{font-size:25px}}
+/* One block per year: the year on the left, its projects on the right */
+.yr{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px 48px;border-top:4px solid var(--ink);margin-top:clamp(44px,5vw,68px);padding-top:18px}
+.yr:first-child{margin-top:34px}
+.yr header{position:sticky;top:18px;align-self:start}.yr header b{display:block;font-size:clamp(44px,5vw,64px);line-height:1;font-weight:800;font-stretch:115%;letter-spacing:-.03em}
+.yr header span{display:block;margin-top:8px;color:var(--mute);font-weight:500}
+.pj{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 36px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.pj:first-child{border-top:0;padding-top:6px}.pj:last-child{padding-bottom:0}
+.pj h3 a{text-decoration:none}.pj h3 a:hover{text-decoration:underline}
+.pj p{margin-top:8px;max-width:58ch}.pj .won{font-weight:650}
+.pj .lk{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:6px;font-weight:600}.pj .lk a{padding:8px 0}
+.pj .pic{width:100%;aspect-ratio:8/5;display:block;object-fit:cover}
+@media(max-width:860px){.yr{grid-template-columns:minmax(0,1fr)}.yr header{position:static}.pj:first-child{padding-top:18px}}
+@media(max-width:560px){.pj{grid-template-columns:minmax(0,1fr) 92px;gap:8px 18px}.pj .lk{grid-column:1/-1}.res b{font-size:25px}}
 </style>
 <!-- 3. Page of one project, shown when its title is clicked -->
 <style>
@@ -141,13 +138,10 @@ figure{margin:0}.cmp img{width:100%;height:auto;display:block}
 </style>
 <article id="detail" hidden></article>
 <main id="home">
-<section class="band" id="projects" style="padding-bottom:clamp(24px,3vw,40px)"><div class="wrap">
+<section class="band" id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p style="margin-top:12px;max-width:66ch">Four of them run live in your browser: the airfoil simulator, melting wax, heat diffusion and control.</p>
-  <div class="filters" id="filters" role="group" aria-label="Filter projects by topic"></div>
+  <div id="years"></div>
 </div></section>
-<section class="band feat" id="feat" aria-live="polite"></section>
-<section class="band" style="padding-top:clamp(20px,3vw,40px)"><div class="wrap" id="list"></div></section>
 
 <!-- 4. Experience and education -->
 <style>
@@ -156,8 +150,8 @@ figure{margin:0}.cmp img{width:100%;height:auto;display:block}
 .xp>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 44px;padding:20px 0;border-top:1.5px solid #ffffff3d}
 .xp time{font-weight:600;font-variant-numeric:tabular-nums;color:#a9d6ce}
 .xp h3{font-size:20px}.xp p{margin-top:4px;color:#dcebe8;max-width:72ch}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 44px;margin-top:34px;padding-top:24px;border-top:4px solid #ff6b48}
-.edu b{display:block;line-height:1.3}.edu span{color:#dcebe8;font-size:16px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:24px 36px;margin-top:22px;padding-top:22px;border-top:1.5px solid #ffffff3d}.e2{margin-top:clamp(48px,6vw,76px)}
+.edu b{display:block;line-height:1.3}.edu span{color:#dcebe8;font-size:16px}.edu a{display:inline-block;padding:6px 0;font-weight:600;font-size:16px}
 @media(max-width:700px){.xp>div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band dark" id="experience"><div class="wrap">
@@ -165,14 +159,17 @@ figure{margin:0}.cmp img{width:100%;height:auto;display:block}
   <div class="xp">
     <div><time>Nov 2024 – now</time><div><h3>R&amp;D engineer, CFD and machine learning</h3><p>Ametra Engineering, Clamart.</p></div></div>
     <div><time>2022 – now</time><div><h3>Lecturer in CFD, fluid mechanics and heat transfer</h3><p>ENSEM, ICAM Grand Est and IPSA.</p></div></div>
-    <div><time>Jul 2021 – Mar 2025</time><div><h3>Doctoral researcher, thermal storage</h3><p>LEMTA, Université de Lorraine, Nancy. Transient 3D simulation and experiments on latent heat storage, with a research stay at the University of Cincinnati in 2024.</p></div></div>
+    <div><time>Apr – Jul 2024</time><div><h3>PhD exchange, thermal energy storage</h3><p>University of Cincinnati, Ohio, United States. Experiments and simulation of phase change materials in metal foams, during dynamic charging and discharging.</p></div></div>
+    <div><time>Jul 2021 – Mar 2025</time><div><h3>Doctoral researcher, thermal storage</h3><p>LEMTA, Université de Lorraine, Nancy. Transient 3D simulation and experiments on latent heat storage.</p></div></div>
     <div><time>May – Oct 2020</time><div><h3>Thermal-hydraulics intern</h3><p>Framatome, Lyon. Validation of a calculation code against experimental results, and Python verification tools.</p></div></div>
     <div><time>Nov 2019 – Feb 2020</time><div><h3>CFD aerodynamics intern</h3><p>IMFT with Airbus, Toulouse. Unsteady DDES simulation of an adaptive A320 wing in transonic flow, with the NSMB solver.</p></div></div>
   </div>
+  <h2 class="e2">Education</h2>
   <div class="edu">
-    <div><b>PhD, fluid mechanics and energy</b><span>Université de Lorraine, LEMTA, 2021 – 2025</span></div>
-    <div><b>Engineering degree, fluid mechanics</b><span>Toulouse INP – ENSEEIHT, 2017 – 2020</span></div>
-    <div><b>Master’s degree, fluid dynamics, energy and transfer</b><span>Université Toulouse III – Paul Sabatier, 2019 – 2020</span></div>
+    <div><b>PhD, fluid mechanics and energy</b><span>Université de Lorraine, LEMTA, 2021 – 2025</span></div>
+    <div><b>Engineering degree, fluid mechanics</b><span>Toulouse INP – ENSEEIHT, 2017 – 2020</span></div>
+    <div><b>Master’s degree, fluid dynamics, energy and transfer</b><span>Université Toulouse III – Paul Sabatier, 2019 – 2020</span></div>
+    <div><b>Certificate, AI/ML for Fluids</b><span>FlowThermoLab, November 2026. 3.5 months, more than 60 hours of live training.</span><br><a href="certificate-ai-ml-fluids.jpg">See the certificate</a></div>
   </div>
 </div></section>
 
@@ -196,7 +193,7 @@ figure{margin:0}.cmp img{width:100%;height:auto;display:block}
 <!-- 6. Skills and contact -->
 <style>
 .sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 36px;margin-top:28px}
-.sk>div{border-top:4px solid var(--ink);padding-top:14px}.sk p{margin-top:8px}.see{font-size:15px;color:var(--mute)}.see span{display:block}.see a{display:block;width:fit-content;color:var(--ink);font-weight:600;padding:5px 0}
+.sk>div{border-top:4px solid var(--ink);padding-top:14px}.sk p{margin-top:8px}
 .end{background:var(--tint)}
 .end .c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 44px;align-items:end}
 .mail{font-size:clamp(20px,3vw,34px);font-weight:700;font-stretch:108%;margin-top:14px;overflow-wrap:anywhere}
@@ -206,12 +203,12 @@ footer{padding:20px max(5vw,16px);font-size:15px;color:var(--mute);background:va
 <section class="band" id="skills"><div class="wrap">
   <h2>Skills</h2>
   <div class="sk">
-    <div><h3>CFD</h3><p>ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a></p></div>
-    <div><h3>Physics</h3><p>Aerodynamics, heat transfer, thermal-hydraulics, phase change, porous media, heat exchangers.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a> <a href="#airfoil-surrogate">A surrogate model for airfoil CFD</a></p></div>
-    <div><h3>Scientific ML</h3><p>PyTorch, TensorFlow, POD, autoencoders, DeepONet, PINNs, surrogate models, deep reinforcement learning.</p><p class="see"><span>See it in</span> <a href="#airfoil-surrogate">A surrogate model for airfoil CFD</a> <a href="#neural-operators">Neural operators and physics-informed networks</a> <a href="#reinforcement-learning">Reinforcement learning against classical control</a></p></div>
-    <div><h3>Programming</h3><p>Python, C, C++, Fortran, Numba, Git, Linux, parallel and HPC computing.</p><p class="see"><span>See it in</span> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a> <a href="#airfoil-surrogate">A surrogate model for airfoil CFD</a></p></div>
-    <div><h3>Experiments</h3><p>Thermocouples, infrared thermography, energy balances, validation of simulations against measurements.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a></p></div>
-    <div><h3>Teaching</h3><p>CFD, fluid mechanics and heat transfer for engineering students since 2022, and teaching code commented step by step.</p><p class="see"><span>See it in</span> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a></p></div>
+    <div><h3>CFD</h3><p>ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot. Now learning to write OpenFOAM solvers in C++.</p></div>
+    <div><h3>Physics</h3><p>Aerodynamics, heat transfer, thermal-hydraulics, phase change, porous media, heat exchangers.</p></div>
+    <div><h3>Scientific ML</h3><p>PyTorch, TensorFlow, POD, autoencoders, DeepONet, PINNs, surrogate models, deep reinforcement learning.</p></div>
+    <div><h3>Programming</h3><p>Python, C, C++, Fortran, Numba, Git, Linux, parallel and HPC computing.</p></div>
+    <div><h3>Experiments</h3><p>Thermocouples, infrared thermography, energy balances, validation of simulations against measurements.</p></div>
+    <div><h3>Teaching</h3><p>CFD, fluid mechanics and heat transfer for engineering students since 2022, and teaching code commented step by step.</p></div>
   </div>
   <p style="margin-top:28px">French (fluent), English (professional, TOEIC 930), German (A1).</p>
 </div></section>
@@ -231,17 +228,15 @@ window.T=s=>LANG=='fr'?(FR[s]??(/\d/.test(s)&&!/[a-z]{2}/i.test(s)?String(s).rep
 <script>/* On the public site, ask for a fresh project list each minute, so edits show at once */
 document.write('<script src="projects.js'+(/github\.io$/.test(location.hostname)?'?t='+Math.floor(Date.now()/6e4):'')+'"><\/script>')</script>
 <script>
-{ // Builds the project list from projects.js
+{ // Builds the list of projects by year from projects.js
 // $ finds an element by its id; e makes a text safe to put in the page
 const $=i=>document.getElementById(i),raw=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),e=s=>raw(T(s??''));
-const all=window.PROJECTS||[],topics=[...new Set(all.flatMap(p=>p.topics))];let on='All';
+const all=window.PROJECTS||[],years=window.YEARS||[];
 const st=p=>`<span class="st ${p.status=='In progress'?'on':''}">${e(p.status)}</span>, ${raw(p.topics.map(T).join(', '))}`;
 const url=u=>/^(https?:|mailto:|[\w.\/-]+$)/.test(u)?raw(u):'#';
 const pts=p=>p.points?`<ul class="pts">${p.points.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'';
-const feat=p=>`<div class="wrap"><div class="top"><div><div class="meta">${e(p.date)}. ${st(p)}</div><h3>${e(p.title)}</h3><p style="margin-top:14px">${e(p.text)}</p>${pts(p)}</div>
-<div><div class="res" style="margin-top:0">${(p.results||[]).map(r=>`<div><b>${e(r[0])}</b><span>${e(r[1])}</span></div>`).join('')}</div><div class="acts">${p.page?`<a class="btn main" href="#${raw(p.id)}">${e("Read the project page")}</a>`:''}${p.links.map((l,i)=>`<a class="btn ${i||p.page?'':'main'}" href="${url(l[1])}">${e(l[0])}</a>`).join('')}</div><p class="tools">${raw(p.tools.map(T).join(', '))}</p></div></div>
-${p.compare?`<div class="cmp">${[p.compare.left,p.compare.right].map(c=>`<figure><img src="${url(c[0])}" alt="Pressure field: ${e(c[1])}" width="1020" height="480"><figcaption>${e(c[1])}</figcaption></figure>`).join('')}</div><p class="note">${e(p.compare.note)}</p>`:p.image?`<img src="${url(p.image)}" alt="" style="width:100%;margin-top:30px">`:''}</div>`;
-const row=(p,i)=>`<article class="row"><div class="when">${e(p.date)}</div><div><h3>${p.page?`<a href="#${raw(p.id)}">${e(p.title)}</a>`:e(p.title)}</h3><div class="meta" style="margin-top:6px">${st(p)}</div><p class="t">${e(p.text)}</p>${pts(p)}<p class="tools">${raw(p.tools.map(T).join(', '))}</p>${p.links.length||p.page?`<div class="lk">${p.page?`<a href="#${raw(p.id)}" aria-label="${e("Project page")}: ${e(p.title)}">${e(p.live?"Project page, with live demo":"Project page")}</a>`:''}${p.links.map(l=>`<a href="${url(l[1])}">${e(l[0])}</a>`).join('')}</div>`:''}</div>${p.image?`<img class="pic" src="${url(p.image)}" alt="">`:`<canvas class="pic" width="480" height="300" data-art="${raw(p.art||'mesh')}" aria-hidden="true"></canvas>`}</article>`;
+const row=p=>{const go=p.page?`href="#${raw(p.id)}"`:'',code=p.links.find(l=>/github/i.test(l[1]));
+ return`<article class="pj"><div><h3>${go?`<a ${go}>${e(p.title)}</a>`:e(p.title)}</h3><p>${e(p.short)}</p>${p.result?`<p class="won">${e(p.result)}</p>`:''}${go||code?`<div class="lk">${go?`<a ${go} aria-label="${e(p.live?"Project and live demo":"See the project")}: ${e(p.title)}">${e(p.live?"Project and live demo":"See the project")}</a>`:''}${code?`<a href="${url(code[1])}">${e("Code on GitHub")}</a>`:''}</div>`:''}</div>${p.image?`<img class="pic" src="${url(p.image)}" alt="">`:`<canvas class="pic" width="480" height="300" data-art="${raw(p.art||'mesh')}" aria-hidden="true"></canvas>`}</article>`};
 
 // Small drawings next to the projects. Each function gives the colour of a point (x from 0 to 1.6, y from 0 to 1)
 const S=[[8,60,68],[63,150,150],[203,229,224],[255,176,150],[214,50,24]];
@@ -260,17 +255,14 @@ const draw={
  lattice(c,W,H){c.fillStyle='#cbe5e0';c.fillRect(0,0,W,H);c.fillStyle='#0c3e46';for(let i=0;i<9;i++)for(let j=0;j<6;j++){c.beginPath();c.arc((i+.5)*W/9+(j%2?W/36:-W/36),(j+.5)*H/6,7+i*1.7,0,7);c.fill()}},
  mesh(c,W,H){c.fillStyle='#0c3e46';c.fillRect(0,0,W,H);c.strokeStyle='#8fd0c5';c.lineWidth=1.5;c.beginPath();const w=x=>H*.92-H*.3*Math.exp(-(((x/W-.5)/.17)**2));for(let i=0;i<=28;i++){const x=i*W/28;c.moveTo(x,0);c.lineTo(x,w(x))}for(let j=0;j<=14;j++){const f=(Math.pow(1.22,j)-1)/(Math.pow(1.22,14)-1);for(let x=0;x<=W;x+=6){const y=w(x)*(1-f);x?c.lineTo(x,y):c.moveTo(x,y)}}c.stroke()},
  control(c,W,H){c.fillStyle='#0c3e46';c.fillRect(0,0,W,H);const y=v=>H*(.82-.52*v);c.strokeStyle='#8fd0c5';c.lineWidth=2;c.setLineDash([9,9]);c.beginPath();c.moveTo(0,y(1));c.lineTo(W,y(1));c.stroke();c.setLineDash([]);for(const[z,w,l]of[['#cbe5e0',.95,.28],['#ff6b48',.55,.75]]){c.strokeStyle=z;c.lineWidth=6;c.beginPath();for(let i=0;i<=W;i+=4){const t=i/W*12;c.lineTo(i,y(1-Math.exp(-l*w*t)*(Math.cos(t*w)+l*Math.sin(t*w))))}c.stroke()}},
+ parity(c,W,H){c.fillStyle='#cbe5e0';c.fillRect(0,0,W,H);c.strokeStyle='#0c3e46';c.lineWidth=4;c.beginPath();c.moveTo(W*.12,H*.9);c.lineTo(W*.88,H*.1);c.stroke();c.fillStyle='#d63218';for(let i=0;i<9;i++){const t=(i+.5)/9,o=[8,-12,14,-6,10,-14,6,-9,11][i];c.beginPath();c.arc(W*(.12+.76*t)+o,H*(.9-.8*t)+o,11,0,7);c.fill()}},
  wing(c,W,H){const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,'#cbe5e0');g.addColorStop(1,'#8cc6c0');c.fillStyle=g;c.fillRect(0,0,W,H);const P=(x,u)=>{const t=.6*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4);return[W*(.1+.8*x),H*.5-W*.8*(u*t*.95+.02*Math.sin(PI*x)-.07*Math.max(0,x-.65)**1.5*3)]};c.fillStyle='#0c3e46';c.beginPath();for(let i=0;i<=60;i++)c.lineTo(...P((i/60)**2,1));for(let i=60;i>=0;i--)c.lineTo(...P((i/60)**2,-1));c.fill()}
 };
 function art(cv){const k=cv.dataset.art,c=cv.getContext('2d'),W=cv.width,H=cv.height;if(!pix[k])return(draw[k]||draw.mesh)(c,W,H);const im=c.createImageData(W,H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const v=pix[k](i/W*1.6,j/H),o=(j*W+i)*4;im.data[o]=v[0];im.data[o+1]=v[1];im.data[o+2]=v[2];im.data[o+3]=255}c.putImageData(im,0,0)}
 function show(){
- const l=all.filter(p=>on=='All'||p.topics.includes(on)),f=l.find(p=>p.feature);
- $('filters').innerHTML=['All',...topics].map(t=>`<button aria-pressed="${t==on}" data-t="${raw(t)}">${e(t)} (${t=='All'?all.length:all.filter(p=>p.topics.includes(t)).length})</button>`).join('');
- $('feat').hidden=!f;$('feat').innerHTML=f?feat(f):'';
- $('list').innerHTML=l.filter(p=>p!==f).map(row).join('');
+ $('years').innerHTML=years.map(([y,t])=>`<section class="yr" aria-label="${y}"><header><b>${y}</b><span>${e(t)}</span></header><div>${all.filter(p=>p.year==y).map(row).join('')}</div></section>`).join('');
  document.querySelectorAll('[data-art]').forEach(art);
 }
-$('filters').addEventListener('click',v=>{const b=v.target.closest('button');if(!b)return;on=b.dataset.t;show();[...$('filters').children].find(x=>x.dataset.t==on)?.focus()});
 show();
 // Project pages: el-abde.github.io/#thermal-storage opens the project whose id is "thermal-storage"
 const block={h:b=>`<h2>${e(b[1])}</h2>`,p:b=>`<p>${e(b[1])}</p>`,list:b=>`<ul>${b[1].map(x=>`<li>${e(x)}</li>`).join('')}</ul>`,
@@ -289,7 +281,7 @@ function route(){
 }
 addEventListener('hashchange',route);
 // Fixed texts of the page: each one is replaced by its translation, the English original is kept in memory
-const fixed=[];document.querySelectorAll('#hero,#projects,#experience,#publications,#skills,#contact,footer').forEach(z=>{const w=document.createTreeWalker(z,4);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(k&&FR[k]&&!n.parentElement.closest('#filters'))fixed.push([n,k,n.data])}});
+const fixed=[];document.querySelectorAll('#hero,#projects,#experience,#publications,#skills,#contact,footer').forEach(z=>{const w=document.createTreeWalker(z,4);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(k&&FR[k]&&!n.parentElement.closest('#years'))fixed.push([n,k,n.data])}});
 const marks=()=>document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==LANG));
 function speak(){document.documentElement.lang=LANG;for(const[n,k,d]of fixed)n.data=d.replace(k,()=>T(k));show();const y=scrollY;route();scrollTo({top:y,behavior:'instant'});marks();dispatchEvent(new Event('lang'))}
 document.addEventListener('click',v=>{const b=v.target.closest('[data-lang]');if(!b)return;const inPage=!$('detail').hidden;LANG=b.dataset.lang;try{localStorage.setItem('lang',LANG)}catch{}speak();(inPage?$('detail'):$('hero')).querySelector(`[data-lang=${LANG}]`)?.focus({preventScroll:true})});
