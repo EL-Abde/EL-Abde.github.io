@@ -1,31 +1,13 @@
-/* YOUR PROJECTS. This is the only file you edit to add one.
+/* List of projects, in display order.
 
-   Copy the template below, paste it as the first entry of the list, and fill it in.
-   The page sorts, filters and draws everything else by itself.
-
-   {
-     title:  "Name of the project",
-     date:   "2027",                       // shown on the left
-     status: "In progress",                // "Published", "Completed", "In progress" or "Planned"
-     topics: ["Heat transfer"],            // the filter buttons are built from these words
-     text:   "Two sentences: the problem, then what you did or found.",
-     tools:  ["OpenFOAM", "Python"],
-     links:  [["Code on GitHub", "https://github.com/EL-Abde/..."]],   // or [] if none
-     image:  "my-picture.jpg"              // optional: a picture placed next to this file
-   },
-
-   lead: "..."    replaces text and points at the top of the project page, to avoid repeating the results (optional).
-   French: add the translation of each text in fr.js.
-   points: ["one", "two"]  adds a bullet list under the text (optional).
-   feature: true  puts a project in the large band at the top (keep one at a time).
-   id + page      give the project its own page. "page" is a list of blocks, in reading order:
-                    ["h", "Heading"]   ["p", "Paragraph"]   ["list", ["one", "two"]]
-                    ["fig", "picture.png", "description for blind readers", "caption"]
-                    ["nums", [["1.0 K", "largest error"]]]
-                    ["demo", "heat", "caption"]   a live demo from demos.js: melting, heat or control
-                    ["table", ["Column", "Column"], [["cell", "cell"]], "caption"]
-   art: "..."     picks a built-in drawing: gyroid, twofluid, heat, conduction, melting, wing, disk, lattice, mesh, modes, control.
-   live: true     says that the project page contains a live demo. */
+   title, date, status, topics, text, tools, links: shown in the list; the filters come from topics
+   image or art   picture file, or drawing made in index.html
+   points         bullet list under the text
+   lead           short introduction of the project page, used in place of text and points
+   feature        project shown in the large band
+   live           the project page contains a live demo
+   id + page      project page, as blocks: h (heading), p, list, fig, nums, table, demo
+   The French texts are in fr.js. */
 
 window.PROJECTS = [
   {
@@ -176,7 +158,7 @@ window.PROJECTS = [
       ["fig", "deeponet-field.png", "Conductivity, heat sources, reference temperature, DeepONet temperature and error for one unseen case", "One layout the network never saw (relative error 10.6%). From left to right: conductivity, heat sources, reference temperature, DeepONet prediction, error. The error is largest near the heat sources."],
       ["fig", "deeponet-training.png", "Training and validation error against epoch; the validation error levels off above the training error", "Training and validation error. The gap between them shows that the network partly memorises its training cases: more data would help."],
       ["h", "Inverse problems with PINNs"],
-      ["p", "A physics-informed neural network (PINN) is trained to respect the equation itself. In the same cohort I used PINNs, with the DeepXDE library, to recover unknown parameters from data. Results will be added here."],
+      ["p", "A physics-informed neural network (PINN) is trained to respect the equation itself. In the same cohort I used PINNs, with the DeepXDE library, to recover unknown parameters from data."],
       ["h", "Limits"],
       ["list", ["The grid is coarse, so point heat sources are only one cell wide.", "An error of 11% is enough to explore layouts, not to size a part."]]
     ]
@@ -206,7 +188,7 @@ window.PROJECTS = [
       ["fig", "rl-control.png", "Position, velocity and force over time for the PD, LQR and REINFORCE controllers from one starting point", "One of the 50 starting points. The learned controller goes past the target, then comes back slowly."],
       ["fig", "rl-training.png", "Total reward per episode over 400 episodes, rising towards zero", "Learning curve. The reward rises towards zero as the network improves."],
       ["h", "Next: controlling equations of physics"],
-      ["p", "In the AI/ML for Fluids cohort I then applied more recent methods (PPO, SAC, TD3) to the 1D heat equation and to the viscous Burgers equation. Results will be added here."],
+      ["p", "In the AI/ML for Fluids cohort I then applied more recent methods (PPO, SAC, TD3) to the 1D heat equation and to the viscous Burgers equation."],
       ["h", "Limits"],
       ["p", "One training run only. The cost varies a lot from one starting point to another, so the gaps between controllers are small compared with that spread."]
     ]
@@ -228,7 +210,7 @@ window.PROJECTS = [
     date: "2026",
     status: "In progress",
     topics: ["CFD code"],
-    text: "Learning C++ and how OpenFOAM is built from the inside, to move from running solvers to writing them. Code will be added here as it is finished.",
+    text: "Learning C++ and how OpenFOAM is built from the inside, to move from running solvers to writing them.",
     tools: ["C++", "OpenFOAM", "Linux"],
     links: [],
     art: "mesh"

@@ -1,5 +1,5 @@
 /* French version of the site: "English text": "French text".
-   The page looks up each English text here. A text that is missing here stays in English. */
+   A text without translation stays in English. */
 window.FR = {
   // Top of the page
   "Projects": "Projets", "Experience": "Expérience", "Skills": "Compétences", "Contact": "Contact", "Publications": "Publications",
@@ -64,8 +64,8 @@ window.FR = {
   "Intrusive and non-intrusive POD models, a digital twin of a casting ladle, and turbulent signals forecast with RNN, GRU, LSTM and Transformer networks. Work from the AI/ML for Fluids cohort.":
     "Modèles POD intrusifs et non intrusifs, jumeau numérique d’une poche de coulée, et signaux turbulents prédits par des réseaux RNN, GRU, LSTM et Transformer. Travail réalisé dans la cohorte AI/ML for Fluids.",
   "OpenFOAM programming in C++": "Programmation OpenFOAM en C++",
-  "Learning C++ and how OpenFOAM is built from the inside, to move from running solvers to writing them. Code will be added here as it is finished.":
-    "Apprentissage du C++ et du fonctionnement interne d’OpenFOAM, pour passer de l’utilisation des solveurs à leur écriture. Le code sera ajouté ici au fur et à mesure.",
+  "Learning C++ and how OpenFOAM is built from the inside, to move from running solvers to writing them.":
+    "Apprentissage du C++ et du fonctionnement interne d’OpenFOAM, pour passer de l’utilisation des solveurs à leur écriture.",
   // Experience and education
   "Nov 2024 – now": "Nov. 2024 – aujourd’hui", "2022 – now": "2022 – aujourd’hui", "Jul 2021 – Mar 2025": "Juil. 2021 – mars 2025", "May – Oct 2020": "Mai – oct. 2020", "Nov 2019 – Feb 2020": "Nov. 2019 – févr. 2020",
   "R&D engineer, CFD and machine learning": "Ingénieur R&D, CFD et machine learning",
@@ -124,7 +124,7 @@ window.FR = {
   "One of the 50 starting points. The learned controller goes past the target, then comes back slowly.": "L’un des 50 points de départ. Le contrôleur appris dépasse la cible, puis revient lentement.",
   "Learning curve. The reward rises towards zero as the network improves.": "Courbe d’apprentissage. La récompense remonte vers zéro à mesure que le réseau s’améliore.",
   "Next: controlling equations of physics": "La suite : contrôler des équations de la physique",
-  "In the AI/ML for Fluids cohort I then applied more recent methods (PPO, SAC, TD3) to the 1D heat equation and to the viscous Burgers equation. Results will be added here.": "Dans la cohorte AI/ML for Fluids, j’ai ensuite appliqué des méthodes plus récentes (PPO, SAC, TD3) à l’équation de la chaleur 1D et à l’équation de Burgers visqueuse. Les résultats seront ajoutés ici.",
+  "In the AI/ML for Fluids cohort I then applied more recent methods (PPO, SAC, TD3) to the 1D heat equation and to the viscous Burgers equation.": "Dans la cohorte AI/ML for Fluids, j’ai ensuite appliqué des méthodes plus récentes (PPO, SAC, TD3) à l’équation de la chaleur 1D et à l’équation de Burgers visqueuse.",
   "One training run only. The cost varies a lot from one starting point to another, so the gaps between controllers are small compared with that spread.": "Un seul entraînement. Le coût varie beaucoup d’un point de départ à l’autre : les écarts entre contrôleurs sont petits par rapport à cette dispersion.",
   // Live demos
   "Wax alone, heated from the left": "Cire seule, chauffée par la gauche", "Same wax, inside a metal foam": "Même cire, dans une mousse métallique", "Foam porosity:": "Porosité de la mousse :", "Run again": "Relancer", "melted": "fondue",
@@ -168,7 +168,7 @@ window.FR = {
   "One layout the network never saw (relative error 10.6%). From left to right: conductivity, heat sources, reference temperature, DeepONet prediction, error. The error is largest near the heat sources.": "Une disposition jamais vue par le réseau (erreur relative 10,6 %). De gauche à droite : conductivité, sources, température de référence, prédiction du DeepONet, erreur. L’erreur est la plus forte près des sources.",
   "Training and validation error. The gap between them shows that the network partly memorises its training cases: more data would help.": "Erreurs d’entraînement et de validation. L’écart entre les deux montre que le réseau mémorise en partie ses cas d’entraînement : plus de données aideraient.",
   "Inverse problems with PINNs": "Problèmes inverses avec des PINNs",
-  "A physics-informed neural network (PINN) is trained to respect the equation itself. In the same cohort I used PINNs, with the DeepXDE library, to recover unknown parameters from data. Results will be added here.": "Un réseau informé par la physique (PINN) est entraîné à respecter l’équation elle-même. Dans la même cohorte, j’ai utilisé des PINNs, avec la bibliothèque DeepXDE, pour retrouver des paramètres inconnus à partir de données. Les résultats seront ajoutés ici.",
+  "A physics-informed neural network (PINN) is trained to respect the equation itself. In the same cohort I used PINNs, with the DeepXDE library, to recover unknown parameters from data.": "Un réseau informé par la physique (PINN) est entraîné à respecter l’équation elle-même. Dans la même cohorte, j’ai utilisé des PINNs, avec la bibliothèque DeepXDE, pour retrouver des paramètres inconnus à partir de données.",
   "The grid is coarse, so point heat sources are only one cell wide.": "La grille est grossière : les sources ponctuelles ne font qu’une cellule de large.",
   "An error of 11% is enough to explore layouts, not to size a part.": "Une erreur de 11 % suffit pour explorer des dispositions, pas pour dimensionner une pièce.",
   // Experience and skills
