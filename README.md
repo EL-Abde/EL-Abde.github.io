@@ -14,7 +14,10 @@ Put any picture next to that file and give its name in `image`. The site updates
 | File | Content |
 |---|---|
 | `projects.js` | the list of projects |
-| `index.html` | the page: introduction, experience, skills, contact |
+| `fr.js` | the French version: each English text and its translation |
+| `demos.js` | the live demos of the project pages |
+| `preview.jpg` | the picture shown when the link is shared |
+| `index.html` | the page: introduction, experience, publications, skills, contact |
 | `hero-flow.js` | flow around a NACA 4412, predicted by [airfrans-naca4-surrogate](https://github.com/EL-Abde/airfrans-naca4-surrogate) |
 
 Airfoil CFD data: AirfRANS (Bonnet et al., NeurIPS 2022).

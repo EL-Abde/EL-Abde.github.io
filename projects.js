@@ -14,14 +14,18 @@
      image:  "my-picture.jpg"              // optional: a picture placed next to this file
    },
 
+   lead: "..."    replaces text and points at the top of the project page, to avoid repeating the results (optional).
+   French: add the translation of each text in fr.js.
    points: ["one", "two"]  adds a bullet list under the text (optional).
    feature: true  puts a project in the large band at the top (keep one at a time).
    id + page      give the project its own page. "page" is a list of blocks, in reading order:
                     ["h", "Heading"]   ["p", "Paragraph"]   ["list", ["one", "two"]]
                     ["fig", "picture.png", "description for blind readers", "caption"]
                     ["nums", [["1.0 K", "largest error"]]]
+                    ["demo", "heat", "caption"]   a live demo from demos.js: melting, heat or control
                     ["table", ["Column", "Column"], [["cell", "cell"]], "caption"]
-   art: "..."     picks a built-in drawing: gyroid, twofluid, heat, conduction, melting, wing, disk, lattice, mesh, modes. */
+   art: "..."     picks a built-in drawing: gyroid, twofluid, heat, conduction, melting, wing, disk, lattice, mesh, modes, control.
+   live: true     says that the project page contains a live demo. */
 
 window.PROJECTS = [
   {
@@ -56,8 +60,38 @@ window.PROJECTS = [
       ["fig", "airfoil-compression.png", "Test error against the size of the compressed field, and error by flow variable for POD and the beta-VAE", "With only 8 numbers per field, the β-VAE has a 33% lower error than POD. The gain comes mostly from turbulent viscosity, the hardest variable. POD stays better on the vertical velocity."],
       ["h", "Using it for design"],
       ["p", "With a minimum thickness of 12% and the search kept near the training data, the best lift-to-drag ratio found is about 96, for a NACA 5312 at 7.6°. This is a model prediction and still needs a CFD check."],
+      ["h", "An error I found and corrected"],
+      ["p", "In my first version, drag was integrated on a coarse grid, which lost most of the friction at the wall, and friction is about two thirds of the drag here. My check looked perfect only because it compared the values with themselves. I recomputed the drag of all 489 cases on the original fine mesh and ran the whole study again. Lesson: check the data before the model."],
       ["h", "Limits"],
       ["list", ["The error is highest very close to the wall, within 2% of the chord.", "The model covers only 4-digit airfoils inside the training range.", "One training run per compression model, so small differences should be read with care."]]
+    ]
+  },
+  {
+    title: "Storing heat in wax that melts",
+    id: "thermal-storage",
+    date: "2021 – 2025",
+    status: "Completed",
+    live: true,
+    topics: ["Heat transfer", "Experiments"],
+    text: "My PhD. Wax stores a lot of heat by melting, but heat travels through it slowly. I simulated and measured how metal foams and fins speed up the melting.",
+    points: [
+      "Transient 3D simulations in ANSYS Fluent, with melting and heat transfer coupled.",
+      "Laboratory tests with thermocouples and infrared thermography to validate the simulations.",
+      "Research stay at the University of Cincinnati in 2024."
+    ],
+    lead: "My PhD at LEMTA, Nancy, on how metal foams and fins help heat enter a wax that melts, studied by simulation and by experiment.",
+    tools: ["ANSYS Fluent", "Enthalpy-porosity method", "Infrared thermography", "Thermocouples"],
+    links: [["Thesis page", "https://doctorat.univ-lorraine.fr/fr/soutenances/el-hanafi-abderrahmane"], ["Paper on fins, 2024", "https://doi.org/10.1088/1742-6596/2766/1/012005"], ["Paper on the enclosure, 2023", "https://doi.org/10.1615/IHTC17.430-100"]],
+    art: "melting",
+    page: [
+      ["h", "The problem"],
+      ["p", "A material that melts absorbs a lot of heat at an almost constant temperature. This makes it a good heat store. But waxes conduct heat badly: the layer already melted slows down the heat that must reach the rest."],
+      ["h", "See it: wax with and without a metal foam"],
+      ["demo", "melting", "A simplified model solved live in your browser, made for this page. It contains conduction only, with a metal 60 times more conductive than the wax. The simulations of the thesis are 3D and more complete."],
+      ["h", "The method"],
+      ["list", ["Simulation: transient 3D models in ANSYS Fluent with the enthalpy-porosity method, which treats the melting zone as a porous medium that opens as the wax melts.", "Experiment: paraffin RT-42 heated in the laboratory, followed with thermocouples and infrared thermography.", "Comparison: the melted fraction measured over time is used to validate the model."]],
+      ["h", "What the fins showed"],
+      ["list", ["The model was validated against the measured melted fraction for two fin lengths.", "Conduction and the movement of the liquid wax both matter, and the length of the fins changes the balance between them.", "A dimensionless number is proposed to describe the effect of the fins on heat transfer."]]
     ]
   },
   {
@@ -67,6 +101,7 @@ window.PROJECTS = [
     status: "In progress",
     topics: ["Heat transfer", "Scientific ML", "CFD code"],
     text: "A small end-to-end pipeline that finds where a lattice should be thick and where it should be thin. Result, verified in OpenFOAM: +7% heat removed at the same pressure drop, or −27% pressure drop for the same heat, compared with uniform lattices.",
+    lead: "A pipeline that decides, strut by strut, how thick a cooling lattice should be: a Lattice Boltzmann solver in C, CMA-ES to optimise, SHAP to explain, and OpenFOAM to check.",
     points: [
       "Lattice Boltzmann solver written in C.",
       "CMA-ES to optimise the local strut thickness of a 2D lattice.",
@@ -74,7 +109,7 @@ window.PROJECTS = [
       "OpenFOAM on a 3× finer mesh to verify the result."
     ],
     tools: ["LBM in C", "CMA-ES", "SHAP", "OpenFOAM"],
-    links: [],
+    links: [["Results on GitHub", "https://github.com/EL-Abde/graded-lattice-heat-exchanger"]],
     art: "lattice",
     page: [
       ["h", "The problem"],
@@ -94,18 +129,8 @@ window.PROJECTS = [
     ]
   },
   {
-    title: "OpenFOAM programming in C++",
-    id: "openfoam-programming",
-    date: "2026",
-    status: "In progress",
-    topics: ["CFD code"],
-    text: "Learning C++ and how OpenFOAM is built from the inside, to move from running solvers to writing them. Code will be added here as it is finished.",
-    tools: ["C++", "OpenFOAM", "Linux"],
-    links: [],
-    art: "mesh"
-  },
-  {
     title: "2D heat diffusion solver in C++",
+    live: true,
     id: "heat-diffusion-solver",
     date: "2026",
     status: "Published",
@@ -121,6 +146,8 @@ window.PROJECTS = [
       ["list", ["The plate is cut into 100 × 100 small cells. For each one, the code adds up the heat that enters and leaves through its four faces: this is the finite volume method.", "Time advances by an explicit scheme: the new temperature depends only on the previous one. It is simple, but stable only if the time step is small enough (here 0.625 ms, the largest allowed).", "The edges of the plate stay at 300 K. The diffusivity is 4 mm²/s."]],
       ["h", "Results"],
       ["fig", "heat-snapshots.png", "Four temperature maps showing the hot disk spreading into the plate", "Temperature computed by the solver. In 188 ms the peak falls from 700 K to 594 K."],
+      ["h", "Try it"],
+      ["demo", "heat", "The same scheme and the same numbers as the C++ code, rewritten in JavaScript to run in your browser."],
       ["h", "Is it right?"],
       ["p", "The temperature at the centre of a cooling disk has an exact formula, as long as the heat has not reached the edges in a way that matters there. The solver can be compared with it."],
       ["fig", "heat-check.png", "Centre temperature from the solver and the exact solution, and their difference, which stays within about 1 K", "The solver follows the exact solution, with a largest difference of 1.0 K after a drop of 105 K."],
@@ -155,6 +182,36 @@ window.PROJECTS = [
     ]
   },
   {
+    title: "Reinforcement learning against classical control",
+    id: "reinforcement-learning",
+    date: "2026",
+    status: "Published",
+    live: true,
+    topics: ["Scientific ML"],
+    text: "Can a neural network learn, by trial and error, to control a system as well as an engineer's equations? I compared REINFORCE, coded from scratch, with PD and LQR controllers on 50 starting points it had never seen.",
+    lead: "A neural network learns to control a moving mass by trial and error, and is compared with two classical controllers.",
+    tools: ["TensorFlow", "REINFORCE", "LQR", "Python"],
+    links: [["Code on GitHub", "https://github.com/EL-Abde/point-mass-controller"]],
+    art: "control",
+    page: [
+      ["h", "The problem"],
+      ["p", "A mass on a line must reach position 1 and stay there, with a limited force. The cost adds the distance to the target and the effort, so a lower cost is better."],
+      ["h", "Three controllers"],
+      ["list", ["PD: a force proportional to the distance and to the speed, tuned by hand.", "LQR: the best linear controller, computed from the equations of the system.", "REINFORCE: a small neural network that does not know the equations. It improves over 400 attempts."]],
+      ["h", "Try the classical controllers"],
+      ["demo", "control", "Red line: LQR. Other line: PD. Dashed line: target position, or zero force. Same gains and same cost as in the notebook."],
+      ["h", "Results"],
+      ["nums", [["22.5", "mean cost, LQR"], ["23.9", "mean cost, PD"], ["24.6", "mean cost, REINFORCE"]]],
+      ["p", "LQR wins, as expected on a linear system whose equations are known. The learned controller comes within 9% of it without being given those equations. This is what makes the method useful when they are unknown or too complex."],
+      ["fig", "rl-control.png", "Position, velocity and force over time for the PD, LQR and REINFORCE controllers from one starting point", "One of the 50 starting points. The learned controller goes past the target, then comes back slowly."],
+      ["fig", "rl-training.png", "Total reward per episode over 400 episodes, rising towards zero", "Learning curve. The reward rises towards zero as the network improves."],
+      ["h", "Next: controlling equations of physics"],
+      ["p", "In the AI/ML for Fluids cohort I then applied more recent methods (PPO, SAC, TD3) to the 1D heat equation and to the viscous Burgers equation. Results will be added here."],
+      ["h", "Limits"],
+      ["p", "One training run only. The cost varies a lot from one starting point to another, so the gaps between controllers are small compared with that spread."]
+    ]
+  },
+  {
     title: "Reduced-order models and turbulence forecasting",
     id: "reduced-order-models",
     date: "2026",
@@ -164,5 +221,16 @@ window.PROJECTS = [
     tools: ["POD", "LSTM", "Transformer", "Python"],
     links: [],
     art: "modes"
+  },
+  {
+    title: "OpenFOAM programming in C++",
+    id: "openfoam-programming",
+    date: "2026",
+    status: "In progress",
+    topics: ["CFD code"],
+    text: "Learning C++ and how OpenFOAM is built from the inside, to move from running solvers to writing them. Code will be added here as it is finished.",
+    tools: ["C++", "OpenFOAM", "Linux"],
+    links: [],
+    art: "mesh"
   }
 ];

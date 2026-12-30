@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abderrahmane El Hanafi</title>
+<title>Abderrahmane El Hanafi | CFD and machine learning engineer</title>
 <meta name="description" content="CFD engineer, PhD in fluid mechanics. Projects in aerodynamics, heat transfer, scientific machine learning and CFD code.">
+<!-- Picture and text shown when the link is shared, on LinkedIn for example -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://el-abde.github.io/">
+<meta property="og:title" content="Abderrahmane El Hanafi | CFD and machine learning engineer">
+<meta property="og:description" content="CFD engineer, PhD in fluid mechanics. Projects in aerodynamics, heat transfer, scientific machine learning and CFD code.">
+<meta property="og:image" content="https://el-abde.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://el-abde.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
@@ -37,6 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero>.in{position:relative;display:flex;flex-direction:column;min-height:min(880px,96vh);padding:0 max(5vw,16px)}
 nav{display:flex;flex-wrap:wrap;gap:0 26px;padding:14px 0;font-weight:600;font-size:16px}
 nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.lang{display:flex;margin-left:auto}.lang button{min-width:44px;min-height:44px;padding:0 10px;border:1.5px solid #fff;background:none;font-weight:600}.lang button+button{border-left:0}.lang [aria-pressed=true]{background:#fff;color:#0c3e46}
 .who{padding-top:clamp(18px,2.4vw,36px)}
 h1{font-size:clamp(38px,6vw,76px);font-weight:800}
 .who p{font-size:clamp(18px,1.7vw,22px);line-height:1.45;margin:16px 0 22px;max-width:36em}
@@ -54,12 +65,12 @@ input::-webkit-slider-runnable-track{height:3px;background:#ffffffa0}
 input::-moz-range-track{height:3px;background:#ffffffa0}
 input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:#ff6b48;border:3px solid #fff}
 input::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#ff6b48;border:3px solid #fff}
-@media(max-width:700px){.dash .g{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px}.dash{padding-top:270px}}
+@media(max-width:700px){.dash .g{grid-template-columns:minmax(0,1fr)}nav{gap:0 18px}#hero nav .lang{order:-1;width:100%;justify-content:flex-end}.dash{padding-top:270px}}
 </style>
 <header class="hero" id="hero">
   <canvas id="field" aria-hidden="true"></canvas><canvas id="trace" aria-hidden="true"></canvas>
   <div class="in">
-    <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#skills">Skills</a><a href="#contact">Contact</a><div class="lang" role="group" aria-label="Language / Langue"><button data-lang="en" aria-label="English">EN</button><button data-lang="fr" aria-label="Français">FR</button></div></nav>
     <div class="who">
       <h1>Abderrahmane El&nbsp;Hanafi</h1>
       <p>CFD engineer with a PhD in fluid mechanics. I simulate airflow and heat transfer, and I train machine-learning models on the results so that engineers can explore more designs.</p>
@@ -117,12 +128,22 @@ figure{margin:0}.cmp img{width:100%;height:auto;display:block}
 .doc th,.doc td{text-align:left;padding:10px 12px 10px 0;border-bottom:1.5px solid var(--line);vertical-align:top}.doc th{border-bottom-color:var(--ink);font-weight:650}
 .nx{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:52px auto 0;padding-top:20px;border-top:4px solid var(--ink);font-weight:650}.nx .n{text-align:right;grid-column:2}.nx span{display:block;font-size:15px;color:var(--mute);font-weight:500}
 @media(max-width:600px){.doc figure .sc img{width:620px;max-width:none}.doc table{font-size:14px}}
+/* Live demos, see demos.js */
+.demo{border:1.5px solid var(--line);padding:clamp(14px,2.5vw,24px);display:grid;gap:12px}.demo canvas{display:block;width:100%}.demo p{margin:0}
+.dl{display:flex;justify-content:space-between;gap:16px;font-weight:600}.dl b{flex:none;font-variant-numeric:tabular-nums}
+.dc{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}.dc label{font-weight:600;flex:1 1 220px;max-width:380px}
+.demo input::-webkit-slider-runnable-track{background:var(--mute)}.demo input::-moz-range-track{background:var(--mute)}
+.d2{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px 32px;align-items:center}.d2>div{display:grid;gap:20px;justify-items:start}
+.nums2{display:flex;flex-wrap:wrap;gap:14px 30px;font-size:15px}.nums2 b{display:block;font-size:28px;line-height:1.15;font-weight:750;font-stretch:112%;font-variant-numeric:tabular-nums}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}.g2 svg{width:100%;height:auto;display:block;margin-top:6px}
+@media(max-width:640px){.d2,.g2{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
 </style>
 <article id="detail" hidden></article>
 <main id="home">
 <section class="band" id="projects" style="padding-bottom:clamp(24px,3vw,40px)"><div class="wrap">
   <h2>Projects</h2>
+  <p style="margin-top:12px;max-width:66ch">Four of them run live in your browser: the airfoil simulator, melting wax, heat diffusion and control.</p>
   <div class="filters" id="filters" role="group" aria-label="Filter projects by topic"></div>
 </div></section>
 <section class="band feat" id="feat" aria-live="polite"></section>
@@ -144,9 +165,9 @@ figure{margin:0}.cmp img{width:100%;height:auto;display:block}
   <div class="xp">
     <div><time>Nov 2024 – now</time><div><h3>R&amp;D engineer, CFD and machine learning</h3><p>Ametra Engineering, Clamart.</p></div></div>
     <div><time>2022 – now</time><div><h3>Lecturer in CFD, fluid mechanics and heat transfer</h3><p>ENSEM, ICAM Grand Est and IPSA.</p></div></div>
-    <div><time>Jul 2021 – Mar 2025</time><div><h3>Doctoral researcher, thermal storage</h3><p>LEMTA, Université de Lorraine, Nancy. Simulation and experiments on latent heat storage.</p></div></div>
+    <div><time>Jul 2021 – Mar 2025</time><div><h3>Doctoral researcher, thermal storage</h3><p>LEMTA, Université de Lorraine, Nancy. Transient 3D simulation and experiments on latent heat storage, with a research stay at the University of Cincinnati in 2024.</p></div></div>
     <div><time>May – Oct 2020</time><div><h3>Thermal-hydraulics intern</h3><p>Framatome, Lyon. Validation of a calculation code against experimental results, and Python verification tools.</p></div></div>
-    <div><time>Nov 2019 – Feb 2020</time><div><h3>CFD aerodynamics intern</h3><p>IMFT with Airbus, Toulouse. Unsteady simulation of an adaptive A320 wing.</p></div></div>
+    <div><time>Nov 2019 – Feb 2020</time><div><h3>CFD aerodynamics intern</h3><p>IMFT with Airbus, Toulouse. Unsteady DDES simulation of an adaptive A320 wing in transonic flow, with the NSMB solver.</p></div></div>
   </div>
   <div class="edu">
     <div><b>PhD, fluid mechanics and energy</b><span>Université de Lorraine, LEMTA, 2021 – 2025</span></div>
@@ -155,10 +176,27 @@ figure{margin:0}.cmp img{width:100%;height:auto;display:block}
   </div>
 </div></section>
 
-<!-- 5. Skills and contact -->
+<!-- 5. Thesis and publications -->
 <style>
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:32px 36px;margin-top:28px}
-.sk>div{border-top:4px solid var(--ink);padding-top:14px}.sk p{margin-top:8px}
+.pubs{margin-top:26px}.pubs>div{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:4px 44px;padding:20px 0;border-top:1.5px solid var(--line)}
+.pubs time{font-weight:600}.pubs h3{font-size:20px;line-height:1.25}.pubs>div:first-child h3{font-size:clamp(24px,2.6vw,31px);line-height:1.1}.pubs p{margin-top:6px;max-width:72ch}.pubs a{font-weight:600;align-self:start;padding:2px 0}
+@media(max-width:700px){.pubs>div{grid-template-columns:minmax(0,1fr)}.pubs a{padding:8px 0}}
+</style>
+<section class="band feat" id="publications"><div class="wrap">
+  <h2>Thesis and publications</h2>
+  <div class="pubs">
+    <div><time>2025</time><div><h3 lang=en>Thermal storage enhancement using phase change materials</h3><p>Doctoral thesis, Université de Lorraine (LEMTA). How to store heat in materials that melt, and how to get it in and out faster.</p></div><a href="https://doctorat.univ-lorraine.fr/fr/soutenances/el-hanafi-abderrahmane">Thesis page</a></div>
+    <div><time>2024</time><div><h3 lang=en>Study of the thermal dynamic behavior of a rectangular enclosure with fins embedded in PCM</h3><p>With N. Blet, A. Kheiri and B. Remy. Journal of Physics: Conference Series 2766, Eurotherm 2024.</p></div><a href="https://doi.org/10.1088/1742-6596/2766/1/012005">Read the paper</a></div>
+    <div><time>2023</time><div><h3 lang=en>Study of the thermal dynamic behavior of a TES system with PCM in a rectangular enclosure</h3><p>With N. Blet, A. Kheiri and B. Remy. 17th International Heat Transfer Conference.</p></div><a href="https://doi.org/10.1615/IHTC17.430-100">Read the paper</a></div>
+    <div><time>2023</time><div><h3 lang=fr>Étude du stockage/déstockage cyclique de l’énergie thermique par matériaux à changement de phase dans une enceinte rectangulaire</h3><p>With A. Kheiri, N. Blet and B. Remy. 31st French Heat Transfer Congress, in French.</p></div><a href="http://sft.asso.fr/en/node/2986">Congress page</a></div>
+  </div>
+  <p style="margin-top:14px;font-weight:600"><a href="https://scholar.google.com/citations?user=MuLyJyMAAAAJ">Google Scholar profile</a></p>
+</div></section>
+
+<!-- 6. Skills and contact -->
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px 36px;margin-top:28px}
+.sk>div{border-top:4px solid var(--ink);padding-top:14px}.sk p{margin-top:8px}.see{font-size:15px;color:var(--mute)}.see span{display:block}.see a{display:block;width:fit-content;color:var(--ink);font-weight:600;padding:5px 0}
 .end{background:var(--tint)}
 .end .c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 44px;align-items:end}
 .mail{font-size:clamp(20px,3vw,34px);font-weight:700;font-stretch:108%;margin-top:14px;overflow-wrap:anywhere}
@@ -168,10 +206,12 @@ footer{padding:20px max(5vw,16px);font-size:15px;color:var(--mute);background:va
 <section class="band" id="skills"><div class="wrap">
   <h2>Skills</h2>
   <div class="sk">
-    <div><h3>CFD</h3><p>ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot.</p></div>
-    <div><h3>Physics</h3><p>Aerodynamics, heat transfer, thermal-hydraulics, phase change, porous media, heat exchangers, comparison with experiments.</p></div>
-    <div><h3>Scientific ML</h3><p>PyTorch, TensorFlow, POD, autoencoders, DeepONet, PINNs, surrogate models, deep reinforcement learning.</p></div>
-    <div><h3>Programming</h3><p>Python, C, C++, Fortran, Numba, Git, Linux, parallel and HPC computing.</p></div>
+    <div><h3>CFD</h3><p>ANSYS Fluent, OpenFOAM, STAR-CCM+, AcuSolve, NSMB. RANS, URANS, DDES. Meshing with SimLab and SALOME, post-processing with ParaView and Tecplot.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a> <a href="#graded-lattice">Graded lattice heat exchanger</a></p></div>
+    <div><h3>Physics</h3><p>Aerodynamics, heat transfer, thermal-hydraulics, phase change, porous media, heat exchangers.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a> <a href="#airfoil-surrogate">A surrogate model for airfoil CFD</a></p></div>
+    <div><h3>Scientific ML</h3><p>PyTorch, TensorFlow, POD, autoencoders, DeepONet, PINNs, surrogate models, deep reinforcement learning.</p><p class="see"><span>See it in</span> <a href="#airfoil-surrogate">A surrogate model for airfoil CFD</a> <a href="#neural-operators">Neural operators and physics-informed networks</a> <a href="#reinforcement-learning">Reinforcement learning against classical control</a></p></div>
+    <div><h3>Programming</h3><p>Python, C, C++, Fortran, Numba, Git, Linux, parallel and HPC computing.</p><p class="see"><span>See it in</span> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a> <a href="#graded-lattice">Graded lattice heat exchanger</a></p></div>
+    <div><h3>Experiments</h3><p>Thermocouples, infrared thermography, energy balances, validation of simulations against measurements.</p><p class="see"><span>See it in</span> <a href="#thermal-storage">Storing heat in wax that melts</a></p></div>
+    <div><h3>Teaching</h3><p>CFD, fluid mechanics and heat transfer for engineering students since 2022, and teaching code commented step by step.</p><p class="see"><span>See it in</span> <a href="#heat-diffusion-solver">2D heat diffusion solver in C++</a></p></div>
   </div>
   <p style="margin-top:28px">French (fluent), English (professional, TOEIC 930), German (A1).</p>
 </div></section>
@@ -182,20 +222,26 @@ footer{padding:20px max(5vw,16px);font-size:15px;color:var(--mute);background:va
 </div></section>
 <footer><div class="wrap">Abderrahmane El Hanafi. Airfoil CFD data: AirfRANS, Bonnet et al., NeurIPS 2022.</div></footer>
 
+<script src="fr.js"></script>
+<script src="demos.js"></script>
+<script>/* Language: the address (?lang=fr), then the last choice, then the language of the browser */
+window.LANG=(()=>{const ok=v=>v=='fr'||v=='en',q=new URLSearchParams(location.search).get('lang');let m;try{m=localStorage.getItem('lang')}catch{}return ok(q)?q:ok(m)?m:/^fr/i.test(navigator.language)?'fr':'en'})();
+/* T gives a text in the current language; numbers get a decimal comma in French */
+window.T=s=>LANG=='fr'?(FR[s]??(/\d/.test(s)&&!/[a-z]{2}/i.test(s)?String(s).replace(',','\u202f').replace('.',',').replace('%','\u202f%'):s)):s</script>
 <script>/* On the public site, ask for a fresh project list each minute, so edits show at once */
 document.write('<script src="projects.js'+(/github\.io$/.test(location.hostname)?'?t='+Math.floor(Date.now()/6e4):'')+'"><\/script>')</script>
 <script>
 { // Builds the project list from projects.js
 // $ finds an element by its id; e makes a text safe to put in the page
-const $=i=>document.getElementById(i),e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const $=i=>document.getElementById(i),raw=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),e=s=>raw(T(s??''));
 const all=window.PROJECTS||[],topics=[...new Set(all.flatMap(p=>p.topics))];let on='All';
-const st=p=>`<span class="st ${p.status=='In progress'?'on':''}">${e(p.status)}</span>, ${e(p.topics.join(', '))}`;
-const url=u=>/^(https?:|mailto:|[\w.\/-]+$)/.test(u)?e(u):'#';
+const st=p=>`<span class="st ${p.status=='In progress'?'on':''}">${e(p.status)}</span>, ${raw(p.topics.map(T).join(', '))}`;
+const url=u=>/^(https?:|mailto:|[\w.\/-]+$)/.test(u)?raw(u):'#';
 const pts=p=>p.points?`<ul class="pts">${p.points.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'';
 const feat=p=>`<div class="wrap"><div class="top"><div><div class="meta">${e(p.date)}. ${st(p)}</div><h3>${e(p.title)}</h3><p style="margin-top:14px">${e(p.text)}</p>${pts(p)}</div>
-<div><div class="res" style="margin-top:0">${(p.results||[]).map(r=>`<div><b>${e(r[0])}</b><span>${e(r[1])}</span></div>`).join('')}</div><div class="acts">${p.page?`<a class="btn main" href="#${e(p.id)}">Read the project page</a>`:''}${p.links.map((l,i)=>`<a class="btn ${i||p.page?'':'main'}" href="${url(l[1])}">${e(l[0])}</a>`).join('')}</div><p class="tools">${e(p.tools.join(', '))}</p></div></div>
+<div><div class="res" style="margin-top:0">${(p.results||[]).map(r=>`<div><b>${e(r[0])}</b><span>${e(r[1])}</span></div>`).join('')}</div><div class="acts">${p.page?`<a class="btn main" href="#${raw(p.id)}">${e("Read the project page")}</a>`:''}${p.links.map((l,i)=>`<a class="btn ${i||p.page?'':'main'}" href="${url(l[1])}">${e(l[0])}</a>`).join('')}</div><p class="tools">${raw(p.tools.map(T).join(', '))}</p></div></div>
 ${p.compare?`<div class="cmp">${[p.compare.left,p.compare.right].map(c=>`<figure><img src="${url(c[0])}" alt="Pressure field: ${e(c[1])}" width="1020" height="480"><figcaption>${e(c[1])}</figcaption></figure>`).join('')}</div><p class="note">${e(p.compare.note)}</p>`:p.image?`<img src="${url(p.image)}" alt="" style="width:100%;margin-top:30px">`:''}</div>`;
-const row=(p,i)=>`<article class="row"><div class="when">${e(p.date)}</div><div><h3>${p.page?`<a href="#${e(p.id)}">${e(p.title)}</a>`:e(p.title)}</h3><div class="meta" style="margin-top:6px">${st(p)}</div><p class="t">${e(p.text)}</p>${pts(p)}<p class="tools">${e(p.tools.join(', '))}</p>${p.links.length||p.page?`<div class="lk">${p.page?`<a href="#${e(p.id)}" aria-label="Project page: ${e(p.title)}">Project page</a>`:''}${p.links.map(l=>`<a href="${url(l[1])}">${e(l[0])}</a>`).join('')}</div>`:''}</div>${p.image?`<img class="pic" src="${url(p.image)}" alt="">`:`<canvas class="pic" width="480" height="300" data-art="${e(p.art||'mesh')}" aria-hidden="true"></canvas>`}</article>`;
+const row=(p,i)=>`<article class="row"><div class="when">${e(p.date)}</div><div><h3>${p.page?`<a href="#${raw(p.id)}">${e(p.title)}</a>`:e(p.title)}</h3><div class="meta" style="margin-top:6px">${st(p)}</div><p class="t">${e(p.text)}</p>${pts(p)}<p class="tools">${raw(p.tools.map(T).join(', '))}</p>${p.links.length||p.page?`<div class="lk">${p.page?`<a href="#${raw(p.id)}" aria-label="${e("Project page")}: ${e(p.title)}">${e(p.live?"Project page, with live demo":"Project page")}</a>`:''}${p.links.map(l=>`<a href="${url(l[1])}">${e(l[0])}</a>`).join('')}</div>`:''}</div>${p.image?`<img class="pic" src="${url(p.image)}" alt="">`:`<canvas class="pic" width="480" height="300" data-art="${raw(p.art||'mesh')}" aria-hidden="true"></canvas>`}</article>`;
 
 // Small drawings next to the projects. Each function gives the colour of a point (x from 0 to 1.6, y from 0 to 1)
 const S=[[8,60,68],[63,150,150],[203,229,224],[255,176,150],[214,50,24]];
@@ -213,12 +259,13 @@ const pix={
 const draw={
  lattice(c,W,H){c.fillStyle='#cbe5e0';c.fillRect(0,0,W,H);c.fillStyle='#0c3e46';for(let i=0;i<9;i++)for(let j=0;j<6;j++){c.beginPath();c.arc((i+.5)*W/9+(j%2?W/36:-W/36),(j+.5)*H/6,7+i*1.7,0,7);c.fill()}},
  mesh(c,W,H){c.fillStyle='#0c3e46';c.fillRect(0,0,W,H);c.strokeStyle='#8fd0c5';c.lineWidth=1.5;c.beginPath();const w=x=>H*.92-H*.3*Math.exp(-(((x/W-.5)/.17)**2));for(let i=0;i<=28;i++){const x=i*W/28;c.moveTo(x,0);c.lineTo(x,w(x))}for(let j=0;j<=14;j++){const f=(Math.pow(1.22,j)-1)/(Math.pow(1.22,14)-1);for(let x=0;x<=W;x+=6){const y=w(x)*(1-f);x?c.lineTo(x,y):c.moveTo(x,y)}}c.stroke()},
+ control(c,W,H){c.fillStyle='#0c3e46';c.fillRect(0,0,W,H);const y=v=>H*(.82-.52*v);c.strokeStyle='#8fd0c5';c.lineWidth=2;c.setLineDash([9,9]);c.beginPath();c.moveTo(0,y(1));c.lineTo(W,y(1));c.stroke();c.setLineDash([]);for(const[z,w,l]of[['#cbe5e0',.95,.28],['#ff6b48',.55,.75]]){c.strokeStyle=z;c.lineWidth=6;c.beginPath();for(let i=0;i<=W;i+=4){const t=i/W*12;c.lineTo(i,y(1-Math.exp(-l*w*t)*(Math.cos(t*w)+l*Math.sin(t*w))))}c.stroke()}},
  wing(c,W,H){const g=c.createLinearGradient(0,0,W,0);g.addColorStop(0,'#cbe5e0');g.addColorStop(1,'#8cc6c0');c.fillStyle=g;c.fillRect(0,0,W,H);const P=(x,u)=>{const t=.6*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1036*x**4);return[W*(.1+.8*x),H*.5-W*.8*(u*t*.95+.02*Math.sin(PI*x)-.07*Math.max(0,x-.65)**1.5*3)]};c.fillStyle='#0c3e46';c.beginPath();for(let i=0;i<=60;i++)c.lineTo(...P((i/60)**2,1));for(let i=60;i>=0;i--)c.lineTo(...P((i/60)**2,-1));c.fill()}
 };
 function art(cv){const k=cv.dataset.art,c=cv.getContext('2d'),W=cv.width,H=cv.height;if(!pix[k])return(draw[k]||draw.mesh)(c,W,H);const im=c.createImageData(W,H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const v=pix[k](i/W*1.6,j/H),o=(j*W+i)*4;im.data[o]=v[0];im.data[o+1]=v[1];im.data[o+2]=v[2];im.data[o+3]=255}c.putImageData(im,0,0)}
 function show(){
  const l=all.filter(p=>on=='All'||p.topics.includes(on)),f=l.find(p=>p.feature);
- $('filters').innerHTML=['All',...topics].map(t=>`<button aria-pressed="${t==on}" data-t="${e(t)}">${e(t)} (${t=='All'?all.length:all.filter(p=>p.topics.includes(t)).length})</button>`).join('');
+ $('filters').innerHTML=['All',...topics].map(t=>`<button aria-pressed="${t==on}" data-t="${raw(t)}">${e(t)} (${t=='All'?all.length:all.filter(p=>p.topics.includes(t)).length})</button>`).join('');
  $('feat').hidden=!f;$('feat').innerHTML=f?feat(f):'';
  $('list').innerHTML=l.filter(p=>p!==f).map(row).join('');
  document.querySelectorAll('[data-art]').forEach(art);
@@ -228,19 +275,26 @@ show();
 // Project pages: el-abde.github.io/#graded-lattice opens the project whose id is "graded-lattice"
 const block={h:b=>`<h2>${e(b[1])}</h2>`,p:b=>`<p>${e(b[1])}</p>`,list:b=>`<ul>${b[1].map(x=>`<li>${e(x)}</li>`).join('')}</ul>`,
  fig:b=>`<figure><div class="sc" tabindex="0" role="group" aria-label="Figure, scrolls sideways on a small screen"><img src="${url(b[1])}" alt="${e(b[2])}"></div><figcaption>${e(b[3])}</figcaption></figure>`,
+ demo:b=>`<figure><div class="demo" data-demo="${raw(b[1])}"></div><figcaption>${e(b[2])}</figcaption></figure>`,
  nums:b=>`<div class="res">${b[1].map(r=>`<div><b>${e(r[0])}</b><span>${e(r[1])}</span></div>`).join('')}</div>`,
  table:b=>`<figure><table><thead><tr>${b[1].map(x=>`<th>${e(x)}</th>`).join('')}</tr></thead><tbody>${b[2].map(w=>`<tr>${w.map(x=>`<td>${e(x)}</td>`).join('')}</tr>`).join('')}</tbody></table><figcaption>${e(b[3])}</figcaption></figure>`};
-const home=['hero','home'].map($),name=document.title;let y0=0,was=null;
+const home=['hero','home'].map($),name='Abderrahmane El Hanafi',full=document.title;let y0=0,was=null;
 function route(){
  const id=location.hash.slice(1),pg=all.filter(p=>p.page&&p.id),i=pg.findIndex(p=>p.id==id),p=pg[i],d=$('detail');
- if(p&&!was)y0=scrollY;home.forEach(x=>x.hidden=!!p);d.hidden=!p;document.title=p?p.title+' | '+name:name;
- if(p){const a=pg[i-1],n=pg[i+1];d.innerHTML=`<div class="hd"><div class="wrap"><nav aria-label="Back"><a href="#projects">← All projects</a><a href="#contact">Contact</a></nav><h1>${e(p.title)}</h1><div class="meta">${e(p.date)}. ${st(p)}</div><p>${e(p.text)}</p>${pts(p)}${p.links.length?`<div class="acts">${p.links.map(l=>`<a class="btn" href="${url(l[1])}">${e(l[0])}</a>`).join('')}</div>`:''}<div class="tools">${e(p.tools.join(', '))}</div></div></div>
-<div class="band"><div class="doc">${p.page.map(b=>(block[b[0]]||block.p)(b)).join('')}</div><nav class="nx" aria-label="Other projects" style="color:inherit">${a?`<a href="#${e(a.id)}"><span>Previous project</span>${e(a.title)}</a>`:''}${n?`<a class="n" href="#${e(n.id)}"><span>Next project</span>${e(n.title)}</a>`:''}</nav></div>`;scrollTo({top:0,behavior:'instant'})}
+ if(p&&!was)y0=scrollY;home.forEach(x=>x.hidden=!!p);d.hidden=!p;document.title=p?T(p.title)+' | '+name:T(full);
+ if(p){const a=pg[i-1],n=pg[i+1];d.innerHTML=`<div class="hd"><div class="wrap"><nav aria-label="Back"><a href="#projects">${e("← All projects")}</a><a href="#contact">${e("Contact")}</a><div class="lang" role="group" aria-label="Language / Langue"><button data-lang="en" aria-label="English">EN</button><button data-lang="fr" aria-label="Français">FR</button></div></nav><h1>${e(p.title)}</h1><div class="meta">${e(p.date)}. ${st(p)}</div><p>${e(p.lead||p.text)}</p>${p.lead?"":pts(p)}${p.links.length?`<div class="acts">${p.links.map(l=>`<a class="btn" href="${url(l[1])}">${e(l[0])}</a>`).join('')}</div>`:''}<div class="tools">${raw(p.tools.map(T).join(', '))}</div></div></div>
+<div class="band"><div class="doc">${p.page.map(b=>(block[b[0]]||block.p)(b)).join('')}</div><nav class="nx" aria-label="Other projects" style="color:inherit">${a?`<a href="#${raw(a.id)}"><span>${e("Previous project")}</span>${e(a.title)}</a>`:''}${n?`<a class="n" href="#${raw(n.id)}"><span>${e("Next project")}</span>${e(n.title)}</a>`:''}</nav></div>`;marks();d.querySelectorAll('[data-demo]').forEach(x=>window.DEMOS?.[x.dataset.demo]?.(x));scrollTo({top:0,behavior:'instant'})}
  else if(was){if(id=='projects'&&y0)scrollTo({top:y0,behavior:'instant'});else $(id)?.scrollIntoView({behavior:'instant'})}
  was=p||null;
 }
-addEventListener('hashchange',route);route();
-$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText('abderr.elhanafi@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address to copy it'}setTimeout(()=>b.textContent='Copy email',2500)});
+addEventListener('hashchange',route);
+// Fixed texts of the page: each one is replaced by its translation, the English original is kept in memory
+const fixed=[];document.querySelectorAll('#hero,#projects,#experience,#publications,#skills,#contact,footer').forEach(z=>{const w=document.createTreeWalker(z,4);while(w.nextNode()){const n=w.currentNode,k=n.data.trim();if(k&&FR[k]&&!n.parentElement.closest('#filters'))fixed.push([n,k,n.data])}});
+const marks=()=>document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang==LANG));
+function speak(){document.documentElement.lang=LANG;for(const[n,k,d]of fixed)n.data=d.replace(k,()=>T(k));show();const y=scrollY;route();scrollTo({top:y,behavior:'instant'});marks();dispatchEvent(new Event('lang'))}
+document.addEventListener('click',v=>{const b=v.target.closest('[data-lang]');if(!b)return;const inPage=!$('detail').hidden;LANG=b.dataset.lang;try{localStorage.setItem('lang',LANG)}catch{}speak();(inPage?$('detail'):$('hero')).querySelector(`[data-lang=${LANG}]`)?.focus({preventScroll:true})});
+speak();
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText('abderr.elhanafi@gmail.com');b.textContent=T('Copied')}catch{b.textContent=T('Select the address to copy it')}setTimeout(()=>b.textContent=T('Copy email'),2500)});
 }
 </script>
 <script src="hero-flow.js"></script>
@@ -262,7 +316,7 @@ function set(){
  const k=Math.min(17,Math.max(0,Math.floor(A-F.a0))),w=A-F.a0-k,o=k*2*NP,n=o+2*NP;
  for(let i=0;i<NP;i++){U[i]=((1-w)*Q[o+i]+w*Q[n+i])/60;V[i]=((1-w)*Q[o+NP+i]+w*Q[n+NP+i])/60}
  const a=F.coef[k],b=F.coef[k+1],cl=a[0]+w*(b[0]-a[0]),cd=a[1]+w*(b[1]-a[1]);
- $('oa').textContent=(A.toFixed(1)+'°').replace('-','−');$('cl').textContent=cl.toFixed(2).replace('-','−');$('cd').textContent=cd.toFixed(4);$('ld').textContent=(cl/cd).toFixed(0).replace('-','−');paint();
+ const dec=v=>LANG=='fr'?v.replace('.',','):v;$('oa').textContent=dec((A.toFixed(1)+'°').replace('-','−'));$('cl').textContent=dec(cl.toFixed(2).replace('-','−'));$('cd').textContent=dec(cd.toFixed(4));$('ld').textContent=(cl/cd).toFixed(0).replace('-','−');paint();
 }
 function paint(){
  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const p=j*NX+i,d=((NY-1-j)*NX+i)*4,x=i/(NX-1)*2-.5,y=j/(NY-1)-.5,c=lut(Math.hypot(U[p],V[p])),e=Math.min(1,Math.min(x+.5,1.5-x)/.28,(.5-Math.abs(y))/.2),q=e*e*(3-2*e);im.data[d]=c[0];im.data[d+1]=c[1];im.data[d+2]=c[2];im.data[d+3]=255*q}
@@ -281,7 +335,7 @@ const step=()=>{const a=A*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);t.globalComp
  for(const q of P){const[x,y]=toBody(q.x,q.y),box=x>-.5&&x<1.5&&Math.abs(y)<.5;let u=1,v=0;if(box){const e=Math.min(1,(x+.5)/.2,(1.5-x)/.2,(.5-Math.abs(y))/.15),b=samp(U,x,y),c=samp(V,x,y);u=1-e+e*(b*ca+c*sa);v=e*(c*ca-b*sa)}
   const X=q.x+u*s*.0055,Y=q.y-v*s*.0055,[bx,by]=toBody(X,Y);if(--q.n<0||X>W||(bx>-.01&&bx<1.01&&Math.abs(by)<.12&&inside(bx,by))){spawn(q,Math.random()<.5);continue}t.moveTo(q.x,q.y);t.lineTo(X,Y);q.x=X;q.y=Y}t.stroke()};
 const loop=()=>{if(vis&&W&&!$('hero').hidden)step();if(!still.matches)requestAnimationFrame(loop)};
-$('aoa').addEventListener('input',e=>{A=+e.target.value;set()});
+addEventListener('lang',set);$('aoa').addEventListener('input',e=>{A=+e.target.value;set()});
 const ro=new ResizeObserver(fit);ro.observe(document.querySelector('.hero'));
 const io=new IntersectionObserver(e=>vis=e[0].isIntersecting);io.observe(cf);
 fit();if(still.matches){if(W)for(let i=0;i<90;i++)step()}else loop();
